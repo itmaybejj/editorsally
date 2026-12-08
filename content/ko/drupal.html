@@ -233,6 +233,15 @@
             이를 사용하여 어떤 사용자가 검사기를 볼지 제어하려면 테마를 조정하여 클래스(예: <code>.user-247</code>)를 출력해야 할 수 있습니다.
           </p>
 
+          <h2 id="links" data-i18n-id="s-ba42">링크 검사</h2>
+        <p data-i18n-id="s-13fa"><a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> 모듈은 링크를 목록화하고 모니터링하는 기능을 추가합니다. 링크 상태 보고서는 Editoria11y 대시보드에서 확인할 수 있으며, 깨진 링크, 확인할 수 없는 링크, 의심스럽게 리디렉션되는 링크는 페이지 안과 CKEditor, Gutenberg, Canvas에서 인라인으로 강조 표시됩니다.</p>
+        <p data-i18n-id="s-d52a">모듈 페이지에서 <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">링크 검사기 설정 팁</a>을 확인할 수 있습니다. 꼭 기억해야 할 점은, 검사기의 다른 기능과 마찬가지로 Editoria11y의 링크 탐색이 서버가 아닌 브라우저에서 실행된다는 것입니다. 모듈은 로그인한 편집자가 페이지를 볼 때에만 새 링크를 발견합니다. 기존 사이트에 설치하는 경우에는 설치 후 반드시 CSA 크롤러로 기존 페이지의 링크를 한 번 전체 검색하세요.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="깨진 링크를 인라인으로 강조 표시하는 링크 검사기" data-i18n-id="s-f83c" />
+            </div>
+            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-bbbc">깨진 링크와 발견된 모든 링크의 목록은 대시보드 보고서에 표시됩니다. 깨진 링크는 페이지 안에서도 인라인으로 강조 표시됩니다.</figcaption>
+          </figure>
           <h2 id="dashboard" data-i18n-id="s-f4d7">사이트 전체 결과 관리</h2>
           <section id="refresh">
             <h3 class="pt-3" data-i18n-id="s-012a">크롤링 및 결과 업데이트</h3>
@@ -342,6 +351,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2 data-i18n-id="s-e0f0">사용자 정의 테스트 작성</h2>
+            <p data-i18n-id="s-f0ef"><strong>CSA 하위 모듈을 사용 중이라면</strong> 「사용자 정의 테스트」 탭의 테스트 빌더부터 시작하세요. CSS 선택자 및/또는 단어와 구문을 기반으로 한 간단한 테스트를 만들 수 있습니다.</p>
+          <ul>
+            <li data-i18n-id="s-1585">「사용자 정의 테스트 추가」를 클릭합니다.</li>
+            <li data-i18n-id="s-0999">테스트 제목, 팁 내용, ID를 입력합니다.</li>
+            <li data-i18n-id="s-f4ff">검사할 요소를 선택합니다. 기본값은 「제목, 단락, 인용구 및 목록」입니다.</li>
+            <li data-i18n-id="s-1d4d">CSS로 요소를 필터링하거나 선택하려면 「속성으로 선택」 필드를 작성하세요. 간단한 선택자(<code>.example</code>)부터 상당히 복잡한 선택자(<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>)까지 모두 사용할 수 있습니다.</li>
+            <li data-i18n-id="s-b5c9">텍스트로 필터링하거나 선택하려면 「텍스트로 선택」과 「이 텍스트와 일치하는 요소 제외」에 단어와 구문을 추가하세요.</li>
+            <li data-i18n-id="s-c23b">사용자 정의 테스트는 기본적으로 대소문자를 구분하지 않습니다. 필요하면 「대소문자 구분」을 활성화하세요.</li>
+            <li data-i18n-id="s-3134">작업을 마치고 몇몇 페이지에서 사용자 정의 테스트가 제대로 작동하는지 확인했다면, CSA 크롤러로 각 페이지에 새 테스트를 적용해 다시 검사하세요.</li>
+          </ul>
+          <p data-i18n-id="s-89d5"><strong>CSA 하위 모듈을 사용하지 않거나 더 복잡한 테스트를 작성하려는 경우</strong>에는 JavaScript로 테스트를 추가해야 합니다. 언제든지 도움을 요청해 주세요.</p>
             <p data-i18n-id="s-6ece">먼저 모듈 구성에서 「사용자 정의 테스트」 옵션에 1을 추가하여 테스트를 주시하도록 설정합니다.</p>
             <p data-i18n-id="s-4316">그런 다음 <a href="/en/install/#custom-tests">사용자 정의 테스트 작성에 관한 라이브러리 안내서</a>를 사용하여 테마나 모듈에 테스트가 포함된 Drupal JS 라이브러리를 만드세요.</p>
             <p data-i18n-id="s-b4ea">프린스턴의 Safe Links에 대한 사용자 정의 테스트의 실제 작동 예시입니다. <code>Drupal.Ed11y.</code>를 통해 Editoria11y 클래스에 접근하는 방식에 주목하세요.</p>

@@ -271,6 +271,15 @@
             tema para que emita uma classe, por exemplo <code>.user-247</code>
           </p>
 
+          <h2 id="links" data-i18n-id="s-ba42">Verificar ligações</h2>
+        <p data-i18n-id="s-13fa">O módulo <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> acrescenta a possibilidade de inventariar e monitorizar ligações. Os relatórios de estado das ligações encontram-se no painel do Editoria11y, e as ligações quebradas, não verificáveis ou com redirecionamentos suspeitos são realçadas diretamente na página, bem como no CKEditor, Gutenberg e Canvas.</p>
+        <p data-i18n-id="s-d52a">A página do módulo tem <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">sugestões para configurar o verificador de ligações</a>. O essencial a reter é que, tal como o resto do verificador, a deteção de ligações do Editoria11y é executada no navegador, e não no servidor. O módulo só deteta novas ligações quando editores com sessão iniciada visualizam uma página. Se o estiver a instalar num sítio existente, utilize o rastreador CSA após a instalação para fazer uma pesquisa única de ligações nas páginas existentes.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Verificador de ligações a realçar uma ligação quebrada na página" data-i18n-id="s-f83c" />
+            </div>
+            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-bbbc">As ligações quebradas, bem como um inventário de todas as ligações encontradas, aparecem nos relatórios do painel. As ligações quebradas são também realçadas diretamente na página.</figcaption>
+          </figure>
           <h2 id="dashboard" data-i18n-id="s-f4d7">Gerir resultados de todo o sítio</h2>
           <section id="refresh">
             <h3 class="pt-3" data-i18n-id="s-012a">Rastreamento e atualização de resultados</h3>
@@ -415,6 +424,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2 data-i18n-id="s-e0f0">Escrever os seus próprios testes</h2>
+            <p data-i18n-id="s-f0ef"><strong>Se estiver a utilizar o submódulo CSA</strong>, comece pelo construtor de testes no separador Testes personalizados. Este permite criar testes simples baseados em seletores CSS e/ou palavras e expressões.</p>
+          <ul>
+            <li data-i18n-id="s-1585">Clique em «Adicionar um teste personalizado»</li>
+            <li data-i18n-id="s-0999">Atribua ao teste um título, o conteúdo da dica e um ID.</li>
+            <li data-i18n-id="s-f4ff">Selecione os elementos que pretende verificar. A predefinição é «Títulos, parágrafos, citações e listas».</li>
+            <li data-i18n-id="s-1d4d">Se quiser filtrar ou selecionar elementos por CSS, preencha o campo «Selecionar por atributos». Este aceita desde seletores simples (<code>.example</code>) até seletores bastante complexos (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li data-i18n-id="s-b5c9">Se quiser filtrar ou selecionar por texto, adicione palavras e expressões em «Selecionar por texto» e «Excluir elementos que correspondam a este texto».</li>
+            <li data-i18n-id="s-c23b">Note que, por predefinição, os testes personalizados não distinguem maiúsculas de minúsculas. Ative «Distinguir maiúsculas de minúsculas» conforme necessário.</li>
+            <li data-i18n-id="s-3134">Quando terminar e tiver testado algumas páginas para confirmar que o teste personalizado funciona, utilize o rastreador CSA para voltar a verificar cada página com o novo teste.</li>
+          </ul>
+          <p data-i18n-id="s-89d5">Se <strong>não estiver a utilizar o submódulo CSA ou quiser escrever um teste mais complexo</strong>, terá de o adicionar com JavaScript. Pode sempre pedir-nos ajuda com isso.</p>
             <p data-i18n-id="s-6ece">Primeiro, na configuração do módulo, adicione 1 às opções de "Testes personalizados" para que este saiba
               que
               deve aguardar pelos testes.</p>

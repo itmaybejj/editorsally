@@ -244,6 +244,15 @@
             Ja vēlaties to izmantot, lai kontrolētu, kuri lietotāji redz pārbaudītāju, jums, iespējams, jāpielāgo tēma, lai izvadītu klasi, piem. <code>.user-247</code>
           </p>
 
+          <h2 id="links" data-i18n-id="s-ba42">Saišu pārbaude</h2>
+        <p data-i18n-id="s-13fa">Modulis <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> ļauj inventarizēt un uzraudzīt saites. Saišu statusa atskaites atrodas Editoria11y informācijas panelī, bet bojātās, nepārbaudāmās vai aizdomīgi pāradresētās saites tiek izceltas tieši lapā, kā arī CKEditor, Gutenberg un Canvas redaktoros.</p>
+        <p data-i18n-id="s-d52a">Moduļa lapā ir <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">padomi saišu pārbaudītāja iestatīšanai</a>. Galvenais, kas jāatceras: tāpat kā pārējās Editoria11y pārbaudes, arī saišu atklāšana notiek pārlūkprogrammā, nevis serverī. Modulis atklāj jaunas saites tikai tad, kad pieteikušies redaktori skata lapu. Ja instalējat to esošā vietnē, pēc instalēšanas noteikti izmantojiet CSA rāpuļprogrammu, lai vienreiz sameklētu saites esošajās lapās.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Saišu pārbaudītājs izceļ bojātu saiti tieši lapā" data-i18n-id="s-f83c" />
+            </div>
+            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-bbbc">Bojātās saites un visu atrasto saišu saraksts tiek parādīts informācijas paneļa atskaitēs. Bojātās saites tiek izceltas arī tieši lapā.</figcaption>
+          </figure>
           <h2 id="dashboard" data-i18n-id="s-f4d7">Pārvaldīt vietnes mēroga rezultātus</h2>
           <section id="refresh">
             <h3 class="pt-3" data-i18n-id="s-012a">Rāpināšana un rezultātu atjaunināšana</h3>
@@ -358,6 +367,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2 data-i18n-id="s-e0f0">Rakstīt savas pārbaudes</h2>
+            <p data-i18n-id="s-f0ef"><strong>Ja izmantojat CSA apakšmoduli</strong>, sāciet ar pārbaužu veidotāju cilnē Pielāgotās pārbaudes. Tas ļauj izveidot vienkāršas pārbaudes, kuru pamatā ir CSS selektori un/vai vārdi un frāzes.</p>
+          <ul>
+            <li data-i18n-id="s-1585">Noklikšķiniet uz „Pievienot pielāgotu pārbaudi“</li>
+            <li data-i18n-id="s-0999">Norādiet pārbaudes nosaukumu, padoma saturu un ID.</li>
+            <li data-i18n-id="s-f4ff">Atlasiet, kurus elementus vēlaties pārbaudīt. Noklusējums ir „Virsraksti, rindkopas, citātu bloki un saraksti“.</li>
+            <li data-i18n-id="s-1d4d">Ja vēlaties filtrēt vai atlasīt elementus pēc CSS, aizpildiet lauku „Atlasīt pēc atribūtiem“. Tas pieņem gan vienkāršus selektorus (<code>.example</code>), gan diezgan sarežģītus selektorus (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li data-i18n-id="s-b5c9">Ja vēlaties filtrēt vai atlasīt pēc teksta, pievienojiet vārdus un frāzes laukos „Atlasīt pēc teksta“ un „Izslēgt elementus, kas atbilst šim tekstam“.</li>
+            <li data-i18n-id="s-c23b">Ņemiet vērā, ka pielāgotās pārbaudes pēc noklusējuma neatšķir lielos un mazos burtus. Ja nepieciešams, aktivizējiet opciju „reģistrjutīgs“.</li>
+            <li data-i18n-id="s-3134">Kad esat pabeiguši un dažās lapās pārliecinājušies, ka pielāgotā pārbaude darbojas, izmantojiet CSA rāpuļprogrammu, lai atkārtoti pārbaudītu katru lapu ar jauno pārbaudi.</li>
+          </ul>
+          <p data-i18n-id="s-89d5">Ja <strong>neizmantojat CSA apakšmoduli vai vēlaties uzrakstīt sarežģītāku pārbaudi</strong>, tā būs jāpievieno, izmantojot JavaScript. Šajā jautājumā vienmēr varat lūgt mūsu palīdzību.</p>
             <p data-i18n-id="s-6ece">Vispirms moduļa konfigurācijā pievienojiet 1 opcijai "Pielāgotās pārbaudes", lai tas zinātu, ka jāuzrauga pārbaudes.</p>
             <p data-i18n-id="s-4316">Pēc tam izveidojiet Drupal JS bibliotēku ar savām pārbaudēm savā tēmā vai modulī, izmantojot <a href="/en/install/#custom-tests">bibliotēkas ceļvedi pielāgotu pārbaužu rakstīšanai</a>.</p>
             <p data-i18n-id="s-b4ea">Šeit ir strādājošs piemērs no Princeton, ar pielāgotu pārbaudi brīdinājumiem par Safe Links. Ievērojiet, ka tas piekļūst Editoria11y klasei caur <code>Drupal.Ed11y.</code></p>

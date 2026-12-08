@@ -288,15 +288,14 @@
           a class, e.g. <code>.user-247</code>
         </p>
 
-        <h2 id="links">Check links</h2>
-        <p>The <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> module adds the ability to inventory and monitor links. Link status reports live under the Editoria11y dashboard, and broken, unverifiable or suspiciously redirected links are highlighted inline in the page, and in CKEditor, Gutenberg and Canvas.</p>
-        <p>The module page has <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">tips for setting up the link checker</a>. The key thing to remember is that, like the rest of the checker, Editoria11y link discovery runs in browser, not on the server. The module only discovers new links when logged-in editors view a page. If you are installing it on an existing site, be sure to use the CSA crawler after installation to do a one-time search for links on existing pages.</p>
+        <h2 id="links" data-i18n-id="s-ba42">Check links</h2>
+        <p data-i18n-id="s-13fa">The <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> module adds the ability to inventory and monitor links. Link status reports live under the Editoria11y dashboard, and broken, unverifiable or suspiciously redirected links are highlighted inline in the page, and in CKEditor, Gutenberg and Canvas.</p>
+        <p data-i18n-id="s-d52a">The module page has <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">tips for setting up the link checker</a>. The key thing to remember is that, like the rest of the checker, Editoria11y link discovery runs in browser, not on the server. The module only discovers new links when logged-in editors view a page. If you are installing it on an existing site, be sure to use the CSA crawler after installation to do a one-time search for links on existing pages.</p>
         <figure class="figure my-4 row">
             <div class="col-lg-8">
-              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid"
-                height="1088" width="2237" alt="Link checker highlighting a broken link inline" data-i18n-id="s-ee36" />
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Link checker highlighting a broken link inline" data-i18n-id="s-f83c" />
             </div>
-            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-8e69">Broken links, and an inventory of all links found, appear in dashboard reports. Broken links are also highlighted inline in the page.</figcaption>
+            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-bbbc">Broken links, and an inventory of all links found, appear in dashboard reports. Broken links are also highlighted inline in the page.</figcaption>
           </figure>
         <h2 id="dashboard" data-i18n-id="s-f4d7">Manage site-wide results</h2>
         <section id="refresh">
@@ -443,17 +442,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
         <section id="custom-tests">
           <h2 data-i18n-id="s-e0f0">Write your own tests</h2>
-          <p><strong>If you are using the CSA submodule</strong>, start with the test builder in the Custom Tests tab. It can handle simple tests based on CSS selectors and/or words and phrases.</p>
+          <p data-i18n-id="s-f0ef"><strong>If you are using the CSA submodule</strong>, start with the test builder in the Custom Tests tab. It can handle simple tests based on CSS selectors and/or words and phrases.</p>
           <ul>
-            <li>Click "Add a custom test"</li>
-            <li>Give the test a title, tip content and ID.</li>
-            <li>Select what elements you want checked. The default is "Headings, Paragraphs, Blockquotes and Lists."</li>
-            <li>If you want to filter or select elements by CSS, fill out the "Select by Attributes" field. This accepts anything from simple selectors (<code>.example</code>) to quite complex selectors (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
-            <li>If you want to filter or select by text, add words and phrases to "Select by text" and "Exclude elements that match this text."</li>
-            <li>Note the custom tests ignore case by default. Activate "case sensitive" as needed.</li>
-            <li>When you are done, and have tested some pages to make sure the custom tests works, use the CSA crawler to recheck each page for your new test.</li>
+            <li data-i18n-id="s-1585">Click "Add a custom test"</li>
+            <li data-i18n-id="s-0999">Give the test a title, tip content and ID.</li>
+            <li data-i18n-id="s-f4ff">Select what elements you want checked. The default is "Headings, Paragraphs, Blockquotes and Lists."</li>
+            <li data-i18n-id="s-1d4d">If you want to filter or select elements by CSS, fill out the "Select by Attributes" field. This accepts anything from simple selectors (<code>.example</code>) to quite complex selectors (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li data-i18n-id="s-b5c9">If you want to filter or select by text, add words and phrases to "Select by text" and "Exclude elements that match this text."</li>
+            <li data-i18n-id="s-c23b">Note the custom tests ignore case by default. Activate "case sensitive" as needed.</li>
+            <li data-i18n-id="s-3134">When you are done, and have tested some pages to make sure the custom test works, use the CSA crawler to recheck each page for your new test.</li>
           </ul>
-          <p>If you are <strong>not using the CSA submodule or want to write a more complex test</strong>, you will need to add it using JavaScript. You can always ask us for help with this.</p>
+          <p data-i18n-id="s-89d5">If you are <strong>not using the CSA submodule or want to write a more complex test</strong>, you will need to add it using JavaScript. You can always ask us for help with this.</p>
           <p data-i18n-id="s-6ece">First, in the module config, add 1 to the "Custom tests" options so it knows to
             watch for the tests.</p>
           <p data-i18n-id="s-4316">Then create a Drupal JS library with your tests in your theme or module, using the <a               href="/en/install/#custom-tests">library guide to writing custom tests</a>.</p>

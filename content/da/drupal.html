@@ -272,6 +272,15 @@
             til at udskrive en klasse, f.eks. <code>.user-247</code>
           </p>
 
+          <h2 id="links" data-i18n-id="s-ba42">Tjek links</h2>
+        <p data-i18n-id="s-13fa">Modulet <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> gør det muligt at registrere og overvåge links. Rapporter om linkstatus findes under Editoria11y-dashboardet, og links, der er brudte, ikke kan verificeres eller omdirigeres mistænkeligt, fremhæves direkte på siden samt i CKEditor, Gutenberg og Canvas.</p>
+        <p data-i18n-id="s-d52a">Modulsiden har <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">tips til opsætning af linkcheckeren</a>. Det vigtigste at huske er, at Editoria11y – ligesom resten af værktøjet – finder links i browseren, ikke på serveren. Modulet finder kun nye links, når indloggede redaktører ser en side. Hvis du installerer det på et eksisterende websted, så husk at bruge CSA-crawleren efter installationen til en engangssøgning efter links på de eksisterende sider.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Linkcheckeren fremhæver et brudt link direkte på siden" data-i18n-id="s-f83c" />
+            </div>
+            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-bbbc">Brudte links og en oversigt over alle fundne links vises i dashboardets rapporter. Brudte links fremhæves også direkte på siden.</figcaption>
+          </figure>
           <h2 id="dashboard" data-i18n-id="s-f4d7">Administrer resultater for hele webstedet</h2>
           <section id="refresh">
             <h3 class="pt-3" data-i18n-id="s-012a">Crawling og opdatering af resultater</h3>
@@ -418,6 +427,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2 data-i18n-id="s-e0f0">Skriv dine egne tests</h2>
+            <p data-i18n-id="s-f0ef"><strong>Hvis du bruger CSA-undermodulet</strong>, så start med testbyggeren under fanen Brugerdefinerede tests. Den kan håndtere enkle tests baseret på CSS-selektorer og/eller ord og sætninger.</p>
+          <ul>
+            <li data-i18n-id="s-1585">Klik på »Tilføj en brugerdefineret test«</li>
+            <li data-i18n-id="s-0999">Giv testen en titel, tekst til tippet og et ID.</li>
+            <li data-i18n-id="s-f4ff">Vælg, hvilke elementer der skal kontrolleres. Standard er »Overskrifter, afsnit, citatblokke og lister«.</li>
+            <li data-i18n-id="s-1d4d">Hvis du vil filtrere eller vælge elementer med CSS, så udfyld feltet »Vælg efter attributter«. Det accepterer alt fra enkle selektorer (<code>.example</code>) til ret komplekse selektorer (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li data-i18n-id="s-b5c9">Hvis du vil filtrere eller vælge efter tekst, så tilføj ord og sætninger i »Vælg efter tekst« og »Udelad elementer, der matcher denne tekst«.</li>
+            <li data-i18n-id="s-c23b">Bemærk, at de brugerdefinerede tests som standard ikke skelner mellem store og små bogstaver. Aktivér »Skeln mellem store og små bogstaver« efter behov.</li>
+            <li data-i18n-id="s-3134">Når du er færdig og har testet nogle sider for at sikre, at den brugerdefinerede test virker, så brug CSA-crawleren til at tjekke alle sider igen med din nye test.</li>
+          </ul>
+          <p data-i18n-id="s-89d5">Hvis du <strong>ikke bruger CSA-undermodulet eller vil skrive en mere kompleks test</strong>, skal du tilføje den med JavaScript. Du kan altid bede os om hjælp til det.</p>
             <p data-i18n-id="s-6ece">F&oslash;rst skal du i modulkonfigurationen tilf&oslash;je 1 til indstillingen &quot;Brugerdefinerede
               tests&quot;, s&aring; det ved, at det skal holde &oslash;je med testene.</p>
             <p data-i18n-id="s-4316">Opret derefter et Drupal JavaScript-bibliotek med dine tests i dit tema eller modul ved hj&aelig;lp af <a href="/en/install/#custom-tests">bibliotekets guide til at skrive brugerdefinerede tests</a>.</p>

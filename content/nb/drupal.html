@@ -263,6 +263,15 @@
             ditt til å sende ut en klasse, f.eks. <code>.user-247</code>
           </p>
 
+          <h2 id="links" data-i18n-id="s-ba42">Sjekk lenker</h2>
+        <p data-i18n-id="s-13fa">Modulen <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> gjør det mulig å kartlegge og overvåke lenker. Rapporter om lenkestatus finnes under Editoria11y-dashbordet, og lenker som er brutt, ikke kan verifiseres eller blir mistenkelig videresendt, fremheves direkte på siden og i CKEditor, Gutenberg og Canvas.</p>
+        <p data-i18n-id="s-d52a">Modulsiden har <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">tips om oppsett av lenkesjekkeren</a>. Det viktigste å huske er at Editoria11y, i likhet med resten av sjekkeren, finner lenker i nettleseren, ikke på serveren. Modulen oppdager bare nye lenker når innloggede redaktører ser på en side. Hvis du installerer den på et eksisterende nettsted, må du huske å bruke CSA-gjennomsøkeren etter installasjonen for å søke gjennom eksisterende sider etter lenker én gang.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Lenkesjekkeren fremhever en brutt lenke direkte på siden" data-i18n-id="s-f83c" />
+            </div>
+            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-bbbc">Brutte lenker og en oversikt over alle lenker som er funnet, vises i dashbordrapportene. Brutte lenker fremheves også direkte på siden.</figcaption>
+          </figure>
           <h2 id="dashboard" data-i18n-id="s-f4d7">Administrer nettstedsglobale resultater</h2>
           <section id="refresh">
             <h3 class="pt-3" data-i18n-id="s-012a">Gjennomsøking og oppdatering av resultater</h3>
@@ -404,6 +413,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2 data-i18n-id="s-e0f0">Skriv dine egne tester</h2>
+            <p data-i18n-id="s-f0ef"><strong>Hvis du bruker CSA-undermodulen</strong>, kan du starte med testbyggeren i fanen Egendefinerte tester. Den håndterer enkle tester basert på CSS-selektorer og/eller ord og fraser.</p>
+          <ul>
+            <li data-i18n-id="s-1585">Klikk på «Legg til en egendefinert test»</li>
+            <li data-i18n-id="s-0999">Gi testen en tittel, tipsinnhold og en ID.</li>
+            <li data-i18n-id="s-f4ff">Velg hvilke elementer du vil sjekke. Standard er «Overskrifter, avsnitt, sitatblokker og lister».</li>
+            <li data-i18n-id="s-1d4d">Hvis du vil filtrere eller velge elementer med CSS, fyller du ut feltet «Velg etter attributter». Det godtar alt fra enkle selektorer (<code>.example</code>) til ganske komplekse selektorer (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li data-i18n-id="s-b5c9">Hvis du vil filtrere eller velge etter tekst, legger du til ord og fraser i «Velg etter tekst» og «Ekskluder elementer som samsvarer med denne teksten».</li>
+            <li data-i18n-id="s-c23b">Merk at de egendefinerte testene som standard ikke skiller mellom store og små bokstaver. Aktiver «Skill mellom store og små bokstaver» ved behov.</li>
+            <li data-i18n-id="s-3134">Når du er ferdig og har testet noen sider for å forsikre deg om at den egendefinerte testen fungerer, bruker du CSA-gjennomsøkeren til å sjekke hver side på nytt med den nye testen.</li>
+          </ul>
+          <p data-i18n-id="s-89d5">Hvis du <strong>ikke bruker CSA-undermodulen eller vil skrive en mer kompleks test</strong>, må du legge den til med JavaScript. Du kan alltid be oss om hjelp med dette.</p>
             <p data-i18n-id="s-6ece">Først, i modulkonfigurasjonen, legg til 1 i alternativene for «Egendefinerte tester» slik at den vet at
               den skal se etter testene.</p>
             <p data-i18n-id="s-4316">Opprett deretter et Drupal JS-bibliotek med testene dine i temaet eller modulen din, ved hjelp av <a href="/en/install/#custom-tests">bibliotekveiledningen for å skrive egendefinerte tester</a>.</p>

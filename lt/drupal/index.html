@@ -319,6 +319,15 @@
             Jei norite tai naudoti valdydami, kurie naudotojai mato tikrintuvo programą, gali reikėti sureguliuoti temą, kad ji išvestų klasę, pvz. <code>.user-247</code>
           </p>
 
+          <h2 id="links">Nuorodų tikrinimas</h2>
+        <p>Modulis <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> leidžia inventorizuoti ir stebėti nuorodas. Nuorodų būsenos ataskaitos pateikiamos Editoria11y prietaisų skydelyje, o neveikiančios, nepatikrinamos ar įtartinai peradresuotos nuorodos paryškinamos tiesiog puslapyje, taip pat CKEditor, Gutenberg ir Canvas redaktoriuose.</p>
+        <p>Modulio puslapyje rasite <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">patarimų, kaip nustatyti nuorodų tikrintuvą</a>. Svarbiausia atsiminti, kad, kaip ir visas tikrintuvas, Editoria11y nuorodas aptinka naršyklėje, o ne serveryje. Modulis aptinka naujas nuorodas tik tada, kai prisijungę redaktoriai peržiūri puslapį. Jei diegiate jį esamoje svetainėje, po įdiegimo būtinai paleiskite CSA naršytoją, kad vieną kartą surastumėte nuorodas esamuose puslapiuose.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Nuorodų tikrintuvas paryškina neveikiančią nuorodą tiesiog puslapyje" />
+            </div>
+            <figcaption class="figure-caption col-lg-4">Neveikiančios nuorodos ir visų rastų nuorodų sąrašas rodomi prietaisų skydelio ataskaitose. Neveikiančios nuorodos taip pat paryškinamos tiesiog puslapyje.</figcaption>
+          </figure>
           <h2 id="dashboard">Valdyti visos svetainės rezultatus</h2>
           <section id="refresh">
             <h3 class="pt-3">Naršymas ir rezultatų atnaujinimas</h3>
@@ -428,6 +437,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2>Rašykite savo testus</h2>
+            <p><strong>Jei naudojate CSA submodulį</strong>, pradėkite nuo testų kūrimo įrankio skirtuke „Pasirinktiniai testai“. Juo galima sukurti paprastus testus, pagrįstus CSS selektoriais ir (arba) žodžiais bei frazėmis.</p>
+          <ul>
+            <li>Spustelėkite „Pridėti pasirinktinį testą“</li>
+            <li>Nurodykite testo pavadinimą, patarimo turinį ir ID.</li>
+            <li>Pasirinkite, kuriuos elementus norite tikrinti. Numatytoji reikšmė – „Antraštės, pastraipos, citatų blokai ir sąrašai“.</li>
+            <li>Jei norite filtruoti ar pasirinkti elementus pagal CSS, užpildykite lauką „Pasirinkti pagal atributus“. Jame galima nurodyti tiek paprastus selektorius (<code>.example</code>), tiek gana sudėtingus selektorius (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li>Jei norite filtruoti ar pasirinkti pagal tekstą, įrašykite žodžius ir frazes į laukus „Pasirinkti pagal tekstą“ ir „Neįtraukti elementų, atitinkančių šį tekstą“.</li>
+            <li>Atkreipkite dėmesį, kad pasirinktiniai testai pagal numatytuosius nustatymus neskiria didžiųjų ir mažųjų raidžių. Jei reikia, įjunkite parinktį „skirti didžiąsias ir mažąsias raides“.</li>
+            <li>Baigę ir keliuose puslapiuose įsitikinę, kad pasirinktinis testas veikia, paleiskite CSA naršytoją, kad iš naujo patikrintumėte kiekvieną puslapį naujuoju testu.</li>
+          </ul>
+          <p>Jei <strong>nenaudojate CSA submodulio arba norite parašyti sudėtingesnį testą</strong>, jį reikės pridėti naudojant JavaScript. Visada galite kreiptis į mus pagalbos.</p>
             <p>Pirmiausia, modulio konfigūracijoje, pridėkite 1 prie parinkties „Pasirinktiniai testai", kad jis žinotų, ko laukti.</p>
             <p>Tada sukurkite Drupal JS biblioteką su testais savo temoje ar modulyje, naudodami <a href="/lt/diegimas/#custom-tests">bibliotekos vadovą pasirinktinių testų rašymui</a>.</p>
             <p>Čia pateikiamas veikiantis Princeton pavyzdys – pasirinktinis testas, kad būtų perspėta apie Safe Links. Atkreipkite dėmesį, kad jis pasiekia Editoria11y klasę per <code>Drupal.Ed11y.</code></p>

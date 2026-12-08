@@ -343,6 +343,15 @@
             muokata teemasasi tulostamaan luokka, esim. <code>.user-247</code>
           </p>
 
+          <h2 id="links">Linkkien tarkistus</h2>
+        <p><a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> -moduuli mahdollistaa linkkien inventoinnin ja seurannan. Linkkien tilaraportit löytyvät Editoria11y-hallintapaneelista, ja rikkinäiset, varmentamattomat tai epäilyttävästi uudelleenohjatut linkit korostetaan suoraan sivulla sekä CKEditorissa, Gutenbergissä ja Canvasissa.</p>
+        <p>Moduulin sivulla on <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">vinkkejä linkkien tarkistimen käyttöönottoon</a>. Tärkeintä on muistaa, että muun tarkistimen tavoin Editoria11y etsii linkit selaimessa, ei palvelimella. Moduuli löytää uusia linkkejä vain, kun kirjautuneet sisällöntuottajat katsovat sivua. Jos asennat sen olemassa olevalle sivustolle, aja asennuksen jälkeen CSA-indeksoija, jotta linkit haetaan kertaalleen kaikilta olemassa olevilta sivuilta.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Linkkien tarkistin korostaa rikkinäisen linkin suoraan sivulla" />
+            </div>
+            <figcaption class="figure-caption col-lg-4">Rikkinäiset linkit ja luettelo kaikista löydetyistä linkeistä näkyvät hallintapaneelin raporteissa. Rikkinäiset linkit korostetaan myös suoraan sivulla.</figcaption>
+          </figure>
           <h2 id="dashboard">Sivustolaajuisten tulosten hallinta</h2>
           <section id="refresh">
             <h3 class="pt-3">Tulosten indeksointi ja päivittäminen</h3>
@@ -488,6 +497,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2>Kirjoita omat testisi</h2>
+            <p><strong>Jos käytät CSA-alimoduulia</strong>, aloita Mukautetut testit -välilehden testinrakentajasta. Sillä voi luoda yksinkertaisia testejä, jotka perustuvat CSS-valitsimiin ja/tai sanoihin ja fraaseihin.</p>
+          <ul>
+            <li>Napsauta ”Lisää mukautettu testi”</li>
+            <li>Anna testille otsikko, vinkin sisältö ja tunniste (ID).</li>
+            <li>Valitse, mitkä elementit tarkistetaan. Oletuksena on ”Otsikot, kappaleet, lainauslohkot ja luettelot”.</li>
+            <li>Jos haluat suodattaa tai valita elementtejä CSS:n avulla, täytä kenttä ”Valitse attribuuttien perusteella”. Se hyväksyy kaikkea yksinkertaisista valitsimista (<code>.example</code>) melko monimutkaisiin valitsimiin (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li>Jos haluat suodattaa tai valita tekstin perusteella, lisää sanoja ja fraaseja kenttiin ”Valitse tekstin perusteella” ja ”Jätä pois elementit, jotka vastaavat tätä tekstiä”.</li>
+            <li>Huomaa, että mukautetut testit eivät oletuksena erottele isoja ja pieniä kirjaimia. Ota tarvittaessa käyttöön ”Kirjainkoko huomioidaan”.</li>
+            <li>Kun olet valmis ja olet varmistanut muutamalla sivulla, että mukautettu testi toimii, tarkista jokainen sivu uudelleen uudella testillä CSA-indeksoijan avulla.</li>
+          </ul>
+          <p>Jos <strong>et käytä CSA-alimoduulia tai haluat kirjoittaa monimutkaisemman testin</strong>, se on lisättävä JavaScriptillä. Voit aina pyytää meiltä apua tähän.</p>
             <p>Ensin lisää moduulin konfiguraatiossa 1 "Mukautetut testit" -vaihtoehtoon,
               jotta se tietää odottaa testejä.</p>
             <p>Luo sitten Drupal JS -kirjasto testeillesi teemassasi tai moduulissasi käyttäen

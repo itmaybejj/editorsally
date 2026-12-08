@@ -358,6 +358,15 @@
             om een klasse uit te voeren, bijv. <code>.user-247</code>
           </p>
 
+          <h2 id="links">Links controleren</h2>
+        <p>De module <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> maakt het mogelijk om links te inventariseren en te bewaken. Rapporten over de linkstatus staan in het Editoria11y-dashboard, en kapotte, onverifieerbare of verdacht omgeleide links worden direct op de pagina gemarkeerd, en ook in CKEditor, Gutenberg en Canvas.</p>
+        <p>De modulepagina bevat <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">tips voor het instellen van de linkchecker</a>. Het belangrijkste om te onthouden is dat het opsporen van links in Editoria11y, net als de rest van de checker, in de browser gebeurt en niet op de server. De module ontdekt alleen nieuwe links wanneer ingelogde redacteuren een pagina bekijken. Installeert u de module op een bestaande site, gebruik dan na de installatie de CSA-crawler om bestaande pagina's eenmalig op links te doorzoeken.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Linkchecker die een kapotte link op de pagina markeert" />
+            </div>
+            <figcaption class="figure-caption col-lg-4">Kapotte links en een overzicht van alle gevonden links verschijnen in de dashboardrapporten. Kapotte links worden ook direct op de pagina gemarkeerd.</figcaption>
+          </figure>
           <h2 id="dashboard">Sitebrede resultaten beheren</h2>
           <section id="refresh">
             <h3 class="pt-3">Crawlen en resultaten bijwerken</h3>
@@ -504,6 +513,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2>Uw eigen tests schrijven</h2>
+            <p><strong>Als u de CSA-submodule gebruikt</strong>, begin dan met de testbouwer op het tabblad Aangepaste tests. Daarmee maakt u eenvoudige tests op basis van CSS-selectors en/of woorden en zinnen.</p>
+          <ul>
+            <li>Klik op “Een aangepaste test toevoegen”</li>
+            <li>Geef de test een titel, tiptekst en ID.</li>
+            <li>Selecteer welke elementen u wilt laten controleren. Standaard is dat “Koppen, alinea’s, citaten en lijsten”.</li>
+            <li>Wilt u elementen filteren of selecteren op CSS, vul dan het veld “Selecteren op attributen” in. Dit accepteert alles van eenvoudige selectors (<code>.example</code>) tot behoorlijk complexe selectors (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li>Wilt u filteren of selecteren op tekst, voeg dan woorden en zinnen toe aan “Selecteren op tekst” en “Elementen uitsluiten die overeenkomen met deze tekst”.</li>
+            <li>Let op: de aangepaste tests zijn standaard niet hoofdlettergevoelig. Schakel zo nodig “Hoofdlettergevoelig” in.</li>
+            <li>Bent u klaar en hebt u enkele pagina’s getest om zeker te weten dat de aangepaste test werkt, gebruik dan de CSA-crawler om elke pagina opnieuw te controleren op uw nieuwe test.</li>
+          </ul>
+          <p>Als u <strong>de CSA-submodule niet gebruikt of een complexere test wilt schrijven</strong>, moet u die met JavaScript toevoegen. U kunt ons hierbij altijd om hulp vragen.</p>
             <p>Voeg eerst in de moduleconfiguratie 1 toe aan de opties "Aangepaste tests" zodat de module weet dat hij
               op de tests moet letten.</p>
             <p>Maak vervolgens een Drupal JS-bibliotheek met uw tests in uw thema of module, met behulp van de <a href="/nl/installatie/#custom-tests">bibliotheekgids voor het schrijven van aangepaste tests</a>.</p>

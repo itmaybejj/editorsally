@@ -318,6 +318,15 @@
             Hangi kullanıcıların denetleyiciyi göreceğini kontrol etmek için bunları kullanmak istiyorsanız, temanızı bir sınıf çıkarmak için ayarlamanız gerekebilir, örneğin <code>.user-247</code>
           </p>
 
+          <h2 id="links">Bağlantıları denetleme</h2>
+        <p><a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> modülü, bağlantıların envanterini çıkarma ve izleme olanağı ekler. Bağlantı durumu raporları Editoria11y kontrol panelinde yer alır; bozuk, doğrulanamayan veya şüpheli biçimde yönlendirilen bağlantılar ise doğrudan sayfada ve ayrıca CKEditor, Gutenberg ve Canvas içinde vurgulanır.</p>
+        <p>Modül sayfasında <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">bağlantı denetleyicisini kurmaya yönelik ipuçları</a> bulunur. Unutulmaması gereken en önemli nokta, denetleyicinin geri kalanı gibi Editoria11y'nin bağlantı keşfinin de sunucuda değil, tarayıcıda çalışmasıdır. Modül, yeni bağlantıları yalnızca oturum açmış editörler bir sayfayı görüntülediğinde keşfeder. Modülü mevcut bir siteye kuruyorsanız, mevcut sayfalardaki bağlantıları bir kerelik taramak için kurulumdan sonra mutlaka CSA tarayıcısını kullanın.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Bağlantı denetleyicisi bozuk bir bağlantıyı metin içinde vurguluyor" />
+            </div>
+            <figcaption class="figure-caption col-lg-4">Bozuk bağlantılar ve bulunan tüm bağlantıların envanteri kontrol paneli raporlarında görünür. Bozuk bağlantılar ayrıca doğrudan sayfada da vurgulanır.</figcaption>
+          </figure>
           <h2 id="dashboard">Site genelinde sonuçları yönetin</h2>
           <section id="refresh">
             <h3 class="pt-3">Sonuçları tarama ve güncelleme</h3>
@@ -428,6 +437,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2>Kendi testlerinizi yazın</h2>
+            <p><strong>CSA alt modülünü kullanıyorsanız</strong>, “Özel testler” sekmesindeki test oluşturucuyla başlayın. Bu araç, CSS seçicilerine ve/veya kelime ve ifadelere dayalı basit testleri oluşturabilir.</p>
+          <ul>
+            <li>“Özel test ekle” düğmesine tıklayın</li>
+            <li>Teste bir başlık, ipucu içeriği ve kimlik (ID) verin.</li>
+            <li>Hangi öğelerin denetlenmesini istediğinizi seçin. Varsayılan seçenek “Başlıklar, Paragraflar, Alıntı Blokları ve Listeler”dir.</li>
+            <li>Öğeleri CSS ile filtrelemek veya seçmek istiyorsanız “Niteliklere göre seç” alanını doldurun. Bu alan, basit seçicilerden (<code>.example</code>) oldukça karmaşık seçicilere (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>) kadar her şeyi kabul eder.</li>
+            <li>Metne göre filtrelemek veya seçmek istiyorsanız “Metne göre seç” ve “Bu metinle eşleşen öğeleri hariç tut” alanlarına kelime ve ifadeler ekleyin.</li>
+            <li>Özel testlerin varsayılan olarak büyük/küçük harf ayrımı yapmadığını unutmayın. Gerektiğinde “Büyük/küçük harfe duyarlı” seçeneğini etkinleştirin.</li>
+            <li>İşiniz bittiğinde ve özel testin çalıştığından emin olmak için birkaç sayfayı denedikten sonra, her sayfayı yeni testinize göre yeniden denetlemek için CSA tarayıcısını kullanın.</li>
+          </ul>
+          <p><strong>CSA alt modülünü kullanmıyorsanız veya daha karmaşık bir test yazmak istiyorsanız</strong>, testi JavaScript ile eklemeniz gerekir. Bu konuda her zaman bizden yardım isteyebilirsiniz.</p>
             <p>Öncelikle modül yapılandırmasında testleri izlemesini bildirmek için "Özel testler" seçeneğine 1 ekleyin.</p>
             <p>Ardından <a href="/tr/kurulum/#custom-tests">özel test yazma kütüphane kılavuzunu</a> kullanarak testlerinizi içeren bir Drupal JS kütüphanesi oluşturun.</p>
             <p>Safe Links için özel bir test olan Princeton'dan çalışan bir örnek. Editoria11y sınıfına <code>Drupal.Ed11y.</code> aracılığıyla eriştiğine dikkat edin.</p>

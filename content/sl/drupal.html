@@ -254,6 +254,15 @@
             prilagoditi temo za izhod razreda, npr. <code>.user-247</code>
           </p>
 
+          <h2 id="links" data-i18n-id="s-ba42">Preverjanje povezav</h2>
+        <p data-i18n-id="s-13fa">Modul <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> omogoča popis in spremljanje povezav. Poročila o stanju povezav so na nadzorni plošči Editoria11y, nedelujoče, nepreverljive ali sumljivo preusmerjene povezave pa so označene neposredno na strani ter v urejevalnikih CKEditor, Gutenberg in Canvas.</p>
+        <p data-i18n-id="s-d52a">Na strani modula najdete <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">nasvete za nastavitev preverjanja povezav</a>. Najpomembneje si je zapomniti, da tako kot preostali del orodja tudi odkrivanje povezav v Editoria11y poteka v brskalniku, ne na strežniku. Modul odkrije nove povezave le, ko prijavljeni uredniki odprejo stran. Če ga nameščate na obstoječe spletno mesto, po namestitvi obvezno uporabite pajka CSA, da enkratno poiščete povezave na obstoječih straneh.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Preverjalnik povezav, ki nedelujočo povezavo označi neposredno na strani" data-i18n-id="s-f83c" />
+            </div>
+            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-bbbc">Nedelujoče povezave in popis vseh najdenih povezav so prikazani v poročilih na nadzorni plošči. Nedelujoče povezave so označene tudi neposredno na strani.</figcaption>
+          </figure>
           <h2 id="dashboard" data-i18n-id="s-f4d7">Upravljanje rezultatov za celotno spletno mesto</h2>
           <section id="refresh">
             <h3 class="pt-3" data-i18n-id="s-012a">Pregledovanje in posodabljanje rezultatov</h3>
@@ -394,6 +403,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2 data-i18n-id="s-e0f0">Napišite lastne teste</h2>
+            <p data-i18n-id="s-f0ef"><strong>Če uporabljate podmodul CSA</strong>, začnite z gradnikom testov na zavihku Testi po meri. Z njim lahko ustvarite preproste teste na podlagi izbirateljev CSS in/ali besed in besednih zvez.</p>
+          <ul>
+            <li data-i18n-id="s-1585">Kliknite »Dodaj test po meri«.</li>
+            <li data-i18n-id="s-0999">Testu določite naslov, vsebino nasveta in ID.</li>
+            <li data-i18n-id="s-f4ff">Izberite, katere elemente želite preverjati. Privzeta izbira je »Naslovi, odstavki, citati in seznami«.</li>
+            <li data-i18n-id="s-1d4d">Če želite elemente filtrirati ali izbirati s CSS, izpolnite polje »Izbira po atributih«. Sprejme vse od preprostih izbirateljev (<code>.example</code>) do precej zapletenih (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li data-i18n-id="s-b5c9">Če želite filtrirati ali izbirati po besedilu, dodajte besede in besedne zveze v polji »Izbira po besedilu« in »Izključi elemente, ki se ujemajo s tem besedilom«.</li>
+            <li data-i18n-id="s-c23b">Upoštevajte, da testi po meri privzeto ne razlikujejo med velikimi in malimi črkami. Po potrebi vklopite »Razlikuj velike in male črke«.</li>
+            <li data-i18n-id="s-3134">Ko končate in na nekaj straneh preverite, da test po meri deluje, s pajkom CSA ponovno preverite vse strani z novim testom.</li>
+          </ul>
+          <p data-i18n-id="s-89d5">Če <strong>ne uporabljate podmodula CSA ali želite napisati zahtevnejši test</strong>, ga boste morali dodati z JavaScriptom. Za pomoč nas lahko vedno vprašate.</p>
             <p data-i18n-id="s-6ece">Najprej v konfiguracijo modula dodajte 1 k možnosti »Testi po meri«, da ve, da mora čakati na teste.</p>
             <p data-i18n-id="s-4316">Nato ustvarite Drupalovo JS knjižnico z vašimi testi v vaši temi ali modulu z uporabo <a href="/en/install/#custom-tests">navodil za pisanje testov po meri</a>.</p>
             <p data-i18n-id="s-b4ea">Tukaj je delujoč primer iz Princeton, o custom testu za opozarjanje na varne povezave. Upoštevajte, da dostopa

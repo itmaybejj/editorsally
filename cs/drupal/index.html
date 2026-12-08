@@ -332,6 +332,15 @@
             Pokud chcete tyto možnosti použít k řízení toho, kteří uživatelé vidí kontrolu, možná budete muset upravit svůj motiv tak, aby výstupoval třídu, např. <code>.user-247</code>
           </p>
 
+          <h2 id="links">Kontrola odkazů</h2>
+        <p>Modul <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> přidává možnost inventarizovat a sledovat odkazy. Přehledy stavu odkazů najdete v dashboardu Editoria11y a nefunkční, neověřitelné nebo podezřele přesměrované odkazy jsou zvýrazněny přímo na stránce i v editorech CKEditor, Gutenberg a Canvas.</p>
+        <p>Na stránce modulu najdete <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">tipy pro nastavení kontroly odkazů</a>. Hlavně nezapomeňte, že stejně jako zbytek nástroje probíhá vyhledávání odkazů v Editoria11y v prohlížeči, nikoli na serveru. Modul objevuje nové odkazy jen tehdy, když si přihlášení editoři zobrazí stránku. Pokud ho instalujete na existující web, nezapomeňte po instalaci použít crawler CSA k jednorázovému vyhledání odkazů na stávajících stránkách.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Kontrola odkazů zvýrazňující nefunkční odkaz přímo na stránce" />
+            </div>
+            <figcaption class="figure-caption col-lg-4">Nefunkční odkazy i soupis všech nalezených odkazů se zobrazují v přehledech dashboardu. Nefunkční odkazy jsou navíc zvýrazněny přímo na stránce.</figcaption>
+          </figure>
           <h2 id="dashboard">Správa výsledků pro celý web</h2>
           <section id="refresh">
             <h3 class="pt-3">Prohledávání a aktualizace výsledků</h3>
@@ -447,6 +456,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2>Napište vlastní testy</h2>
+            <p><strong>Pokud používáte submodul CSA</strong>, začněte nástrojem pro tvorbu testů na záložce Vlastní testy. Zvládne jednoduché testy založené na selektorech CSS a/nebo na slovech a frázích.</p>
+          <ul>
+            <li>Klikněte na „Přidat vlastní test“.</li>
+            <li>Zadejte název testu, obsah tipu a ID.</li>
+            <li>Vyberte, které prvky chcete kontrolovat. Výchozí volba je „Nadpisy, odstavce, citace a seznamy“.</li>
+            <li>Pokud chcete prvky filtrovat nebo vybírat pomocí CSS, vyplňte pole „Výběr podle atributů“. Přijímá cokoli od jednoduchých selektorů (<code>.example</code>) až po poměrně složité (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li>Pokud chcete filtrovat nebo vybírat podle textu, přidejte slova a fráze do polí „Výběr podle textu“ a „Vyloučit prvky odpovídající tomuto textu“.</li>
+            <li>Vlastní testy ve výchozím nastavení nerozlišují velká a malá písmena. V případě potřeby zapněte „rozlišovat velká a malá písmena“.</li>
+            <li>Až budete hotovi a na několika stránkách si ověříte, že vlastní test funguje, použijte crawler CSA k opětovné kontrole všech stránek novým testem.</li>
+          </ul>
+          <p>Pokud <strong>nepoužíváte submodul CSA nebo chcete napsat složitější test</strong>, budete ho muset přidat pomocí JavaScriptu. S tím vám vždy rádi pomůžeme.</p>
             <p>Nejprve v konfiguraci modulu přidejte 1 k možnosti „Vlastní testy", aby věděl, že má testy sledovat.</p>
             <p>Poté vytvořte JS knihovnu Drupal s vašimi testy ve svém motivu nebo modulu, pomocí <a href="/cs/instalace/#custom-tests">průvodce psaním vlastních testů</a>.</p>
             <p>Zde je funkční příklad z Princeton, vlastní test pro upozornění na Safe Links. Všimněte si, že přistupuje

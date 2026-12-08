@@ -360,6 +360,15 @@
             para que genere una clase, p. ej., <code>.user-247</code>.
           </p>
 
+          <h2 id="links">Comprobar enlaces</h2>
+        <p>El módulo <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> permite inventariar y supervisar enlaces. Los informes de estado de los enlaces se encuentran en el panel de Editoria11y, y los enlaces rotos, no verificables o con redirecciones sospechosas se resaltan directamente en la página, así como en CKEditor, Gutenberg y Canvas.</p>
+        <p>La página del módulo incluye <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">consejos para configurar el verificador de enlaces</a>. Lo más importante que debes recordar es que, al igual que el resto del verificador, la detección de enlaces de Editoria11y se ejecuta en el navegador, no en el servidor. El módulo solo descubre enlaces nuevos cuando los editores con sesión iniciada visitan una página. Si lo instalas en un sitio existente, asegúrate de usar el rastreador CSA después de la instalación para hacer una búsqueda única de enlaces en las páginas existentes.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Verificador de enlaces resaltando un enlace roto directamente en la página" />
+            </div>
+            <figcaption class="figure-caption col-lg-4">Los enlaces rotos y un inventario de todos los enlaces encontrados aparecen en los informes del panel. Los enlaces rotos también se resaltan directamente en la página.</figcaption>
+          </figure>
           <h2 id="dashboard">Gestionar los resultados de todo el sitio</h2>
           <section id="refresh">
             <h3 class="pt-3">Rastreo y actualización de resultados</h3>
@@ -509,6 +518,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2>Escribe tus propias pruebas</h2>
+            <p><strong>Si usas el submódulo CSA</strong>, empieza por el generador de pruebas de la pestaña “Pruebas personalizadas”. Permite crear pruebas sencillas basadas en selectores CSS y/o palabras y frases.</p>
+          <ul>
+            <li>Haz clic en “Añadir una prueba personalizada”.</li>
+            <li>Asigna a la prueba un título, el contenido del consejo y un ID.</li>
+            <li>Selecciona qué elementos quieres comprobar. El valor predeterminado es “Encabezados, párrafos, citas y listas”.</li>
+            <li>Si quieres filtrar o seleccionar elementos mediante CSS, rellena el campo “Seleccionar por atributos”. Acepta desde selectores sencillos (<code>.example</code>) hasta selectores bastante complejos (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li>Si quieres filtrar o seleccionar por texto, añade palabras y frases en “Seleccionar por texto” y “Excluir elementos que coincidan con este texto”.</li>
+            <li>Ten en cuenta que, de forma predeterminada, las pruebas personalizadas no distinguen entre mayúsculas y minúsculas. Activa “Distinguir mayúsculas y minúsculas” cuando lo necesites.</li>
+            <li>Cuando termines, y después de probar algunas páginas para asegurarte de que la prueba personalizada funciona, usa el rastreador CSA para volver a comprobar cada página con tu nueva prueba.</li>
+          </ul>
+          <p>Si <strong>no usas el submódulo CSA o quieres escribir una prueba más compleja</strong>, tendrás que añadirla con JavaScript. Siempre puedes pedirnos ayuda.</p>
             <p>Primero, en la configuración del módulo, añade 1 a las opciones de "Pruebas personalizadas" para que sepa
               que debe esperar las pruebas.</p>
             <p>Luego crea una biblioteca JS de Drupal con tus pruebas en tu tema o módulo, usando la <a href="/es/instalacion/#custom-tests">guía de la biblioteca para escribir pruebas personalizadas</a>.</p>

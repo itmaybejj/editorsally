@@ -273,6 +273,15 @@
             lehet a téma módosítására, hogy egy osztályt adjon ki, pl. <code>.user-247</code>
           </p>
 
+          <h2 id="links" data-i18n-id="s-ba42">Hivatkozások ellenőrzése</h2>
+        <p data-i18n-id="s-13fa">Az <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> modul lehetővé teszi a hivatkozások nyilvántartását és figyelését. A hivatkozások állapotjelentései az Editoria11y vezérlőpultján érhetők el, a hibás, nem ellenőrizhető vagy gyanúsan átirányított hivatkozásokat pedig a rendszer közvetlenül az oldalon, valamint a CKEditorban, a Gutenbergben és a Canvasban is kiemeli.</p>
+        <p data-i18n-id="s-d52a">A modul oldalán <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">tippeket talál a hivatkozás-ellenőrző beállításához</a>. A legfontosabb, hogy – az ellenőrző többi részéhez hasonlóan – az Editoria11y a hivatkozásokat a böngészőben deríti fel, nem a szerveren. A modul csak akkor talál új hivatkozásokat, amikor bejelentkezett szerkesztők megtekintenek egy oldalt. Ha meglévő webhelyre telepíti, a telepítés után mindenképpen futtassa a CSA-bejárót, hogy egyszeri kereséssel összegyűjtse a meglévő oldalakon található hivatkozásokat.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="A hivatkozás-ellenőrző közvetlenül az oldalon emel ki egy hibás hivatkozást" data-i18n-id="s-f83c" />
+            </div>
+            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-bbbc">A hibás hivatkozások, valamint az összes talált hivatkozás listája megjelenik a vezérlőpult jelentéseiben. A hibás hivatkozásokat a rendszer közvetlenül az oldalon is kiemeli.</figcaption>
+          </figure>
           <h2 id="dashboard" data-i18n-id="s-f4d7">Webhelyszintű eredmények kezelése</h2>
           <section id="refresh">
             <h3 class="pt-3" data-i18n-id="s-012a">Bejárás és eredmények frissítése</h3>
@@ -420,6 +429,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2 data-i18n-id="s-e0f0">Saját tesztek írása</h2>
+            <p data-i18n-id="s-f0ef"><strong>Ha a CSA almodult használja</strong>, kezdje az Egyéni tesztek lapon található tesztszerkesztővel. Ezzel CSS-szelektorokon és/vagy szavakon és kifejezéseken alapuló egyszerű teszteket hozhat létre.</p>
+          <ul>
+            <li data-i18n-id="s-1585">Kattintson az „Egyéni teszt hozzáadása” gombra</li>
+            <li data-i18n-id="s-0999">Adja meg a teszt címét, a tipp szövegét és az azonosítót.</li>
+            <li data-i18n-id="s-f4ff">Válassza ki, mely elemeket szeretné ellenőriztetni. Az alapértelmezett beállítás: „Címsorok, bekezdések, idézetblokkok és listák.”</li>
+            <li data-i18n-id="s-1d4d">Ha CSS alapján szeretne elemeket szűrni vagy kiválasztani, töltse ki a „Kiválasztás attribútumok alapján” mezőt. Ez az egyszerű szelektoroktól (<code>.example</code>) egészen a meglehetősen összetett szelektorokig (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>) bármit elfogad.</li>
+            <li data-i18n-id="s-b5c9">Ha szöveg alapján szeretne szűrni vagy kiválasztani, adjon meg szavakat és kifejezéseket a „Kiválasztás szöveg alapján” és „Az ezzel a szöveggel egyező elemek kizárása” mezőkben.</li>
+            <li data-i18n-id="s-c23b">Vegye figyelembe, hogy az egyéni tesztek alapértelmezés szerint nem különböztetik meg a kis- és nagybetűket. Szükség esetén kapcsolja be a „kis- és nagybetűérzékeny” beállítást.</li>
+            <li data-i18n-id="s-3134">Ha elkészült, és néhány oldalon már meggyőződött róla, hogy az egyéni teszt működik, a CSA-bejáróval ellenőriztesse újra az összes oldalt az új teszttel.</li>
+          </ul>
+          <p data-i18n-id="s-89d5">Ha <strong>nem használja a CSA almodult, vagy összetettebb tesztet szeretne írni</strong>, a tesztet JavaScripttel kell hozzáadnia. Ehhez bármikor kérhet tőlünk segítséget.</p>
             <p data-i18n-id="s-6ece">Először a modul konfigurációjában adjon hozzá 1-et az „Egyéni tesztek" opcióhoz, hogy a rendszer tudja,
               figyelnie kell a tesztekre.</p>
             <p data-i18n-id="s-4316">Ezután hozzon létre egy Drupal JavaScript könyvtárat a tesztjeivel a témájában vagy moduljában, a <a href="/en/install/#custom-tests">könyvtár útmutatóját az egyéni tesztek írásához</a> követve.</p>

@@ -272,6 +272,15 @@
             anpassen, um eine Klasse auszugeben, z. B. <code>.user-247</code>
           </p>
 
+          <h2 id="links" data-i18n-id="s-ba42">Links prüfen</h2>
+        <p data-i18n-id="s-13fa">Das Modul <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> ermöglicht es, Links zu erfassen und zu überwachen. Berichte zum Linkstatus finden Sie im Editoria11y-Dashboard; defekte, nicht überprüfbare oder verdächtig umgeleitete Links werden direkt auf der Seite sowie in CKEditor, Gutenberg und Canvas hervorgehoben.</p>
+        <p data-i18n-id="s-d52a">Auf der Modulseite finden Sie <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">Tipps zur Einrichtung des Link Checkers</a>. Wichtig ist vor allem: Wie das übrige Prüfwerkzeug läuft auch die Linkerkennung von Editoria11y im Browser, nicht auf dem Server. Das Modul entdeckt neue Links nur, wenn angemeldete Redakteure eine Seite aufrufen. Wenn Sie es auf einer bestehenden Website installieren, sollten Sie nach der Installation unbedingt den CSA-Crawler verwenden, um die vorhandenen Seiten einmalig nach Links zu durchsuchen.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Link Checker hebt einen defekten Link direkt auf der Seite hervor" data-i18n-id="s-f83c" />
+            </div>
+            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-bbbc">Defekte Links sowie ein Verzeichnis aller gefundenen Links erscheinen in den Dashboard-Berichten. Defekte Links werden außerdem direkt auf der Seite hervorgehoben.</figcaption>
+          </figure>
           <h2 id="dashboard" data-i18n-id="s-f4d7">Websiteweite Ergebnisse verwalten</h2>
           <section id="refresh">
             <h3 class="pt-3" data-i18n-id="s-012a">Crawling und Ergebnisse aktualisieren</h3>
@@ -420,6 +429,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2 data-i18n-id="s-e0f0">Eigene Tests schreiben</h2>
+            <p data-i18n-id="s-f0ef"><strong>Wenn Sie das CSA-Submodul verwenden</strong>, beginnen Sie mit dem Test-Builder im Tab „Benutzerdefinierte Tests“. Damit lassen sich einfache Tests auf Basis von CSS-Selektoren und/oder Wörtern und Wortgruppen erstellen.</p>
+          <ul>
+            <li data-i18n-id="s-1585">Klicken Sie auf „Benutzerdefinierten Test hinzufügen“.</li>
+            <li data-i18n-id="s-0999">Geben Sie dem Test einen Titel, einen Hinweistext und eine ID.</li>
+            <li data-i18n-id="s-f4ff">Wählen Sie aus, welche Elemente geprüft werden sollen. Standardmäßig sind das „Überschriften, Absätze, Blockzitate und Listen“.</li>
+            <li data-i18n-id="s-1d4d">Wenn Sie Elemente per CSS filtern oder auswählen möchten, füllen Sie das Feld „Nach Attributen auswählen“ aus. Es akzeptiert alles von einfachen Selektoren (<code>.example</code>) bis hin zu recht komplexen Selektoren (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li data-i18n-id="s-b5c9">Wenn Sie nach Text filtern oder auswählen möchten, tragen Sie Wörter und Wortgruppen unter „Nach Text auswählen“ und „Elemente ausschließen, die diesem Text entsprechen“ ein.</li>
+            <li data-i18n-id="s-c23b">Beachten Sie, dass benutzerdefinierte Tests die Groß-/Kleinschreibung standardmäßig ignorieren. Aktivieren Sie bei Bedarf „Groß-/Kleinschreibung beachten“.</li>
+            <li data-i18n-id="s-3134">Wenn Sie fertig sind und anhand einiger Seiten geprüft haben, dass der benutzerdefinierte Test funktioniert, lassen Sie den CSA-Crawler jede Seite erneut mit Ihrem neuen Test prüfen.</li>
+          </ul>
+          <p data-i18n-id="s-89d5">Wenn Sie <strong>das CSA-Submodul nicht verwenden oder einen komplexeren Test schreiben möchten</strong>, müssen Sie ihn per JavaScript hinzufügen. Wir helfen Ihnen dabei jederzeit gerne.</p>
             <p data-i18n-id="s-6ece">Setzen Sie zunächst in der Modulkonfiguration die Option „Benutzerdefinierte Tests" auf 1, damit das
               Modul auf die Tests wartet.</p>
             <p data-i18n-id="s-4316">Erstellen Sie dann eine Drupal-JS-Bibliothek mit Ihren Tests in Ihrem Theme oder Modul, anhand des <a href="/en/install/#custom-tests">Bibliotheksleitfadens zum Schreiben benutzerdefinierter Tests</a>.</p>

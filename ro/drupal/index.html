@@ -340,6 +340,15 @@
             o clasă, de exemplu <code>.user-247</code>
           </p>
 
+          <h2 id="links">Verificarea linkurilor</h2>
+        <p>Modulul <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> adaugă posibilitatea de a inventaria și monitoriza linkurile. Rapoartele privind starea linkurilor se află în panoul Editoria11y, iar linkurile nefuncționale, neverificabile sau redirecționate în mod suspect sunt evidențiate direct în pagină, precum și în CKEditor, Gutenberg și Canvas.</p>
+        <p>Pagina modulului conține <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">sfaturi pentru configurarea verificatorului de linkuri</a>. Principalul lucru de reținut este că, la fel ca restul verificatorului, descoperirea linkurilor în Editoria11y rulează în browser, nu pe server. Modulul descoperă linkuri noi doar atunci când editorii autentificați vizualizează o pagină. Dacă îl instalați pe un site existent, folosiți crawler-ul CSA după instalare pentru a căuta o singură dată linkurile din paginile existente.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Verificatorul de linkuri evidențiind direct în pagină un link nefuncțional" />
+            </div>
+            <figcaption class="figure-caption col-lg-4">Linkurile nefuncționale, împreună cu un inventar al tuturor linkurilor găsite, apar în rapoartele din panou. Linkurile nefuncționale sunt evidențiate și direct în pagină.</figcaption>
+          </figure>
           <h2 id="dashboard">Gestionați rezultatele la nivel de site</h2>
           <section id="refresh">
             <h3 class="pt-3">Parcurgerea cu crawler a site-ului și actualizarea rezultatelor</h3>
@@ -475,6 +484,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2>Scrieți propriile teste</h2>
+            <p><strong>Dacă folosiți submodulul CSA</strong>, începeți cu generatorul de teste din fila Custom Tests. Acesta poate gestiona teste simple bazate pe selectori CSS și/sau pe cuvinte și expresii.</p>
+          <ul>
+            <li>Faceți clic pe „Add a custom test”</li>
+            <li>Dați testului un titlu, un conținut pentru sfat și un ID.</li>
+            <li>Selectați elementele pe care doriți să le verificați. Valoarea implicită este „Headings, Paragraphs, Blockquotes and Lists”.</li>
+            <li>Dacă doriți să filtrați sau să selectați elemente după CSS, completați câmpul „Select by Attributes”. Acesta acceptă orice, de la selectori simpli (<code>.example</code>) până la selectori destul de complecși (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li>Dacă doriți să filtrați sau să selectați după text, adăugați cuvinte și expresii în „Select by text” și „Exclude elements that match this text”.</li>
+            <li>Rețineți că, implicit, testele personalizate nu fac diferența între majuscule și minuscule. Activați „case sensitive” după caz.</li>
+            <li>După ce ați terminat și ați testat câteva pagini pentru a vă asigura că testul personalizat funcționează, folosiți crawler-ul CSA pentru a reverifica fiecare pagină cu noul test.</li>
+          </ul>
+          <p>Dacă <strong>nu folosiți submodulul CSA sau doriți să scrieți un test mai complex</strong>, va trebui să îl adăugați folosind JavaScript. Ne puteți cere oricând ajutorul în acest sens.</p>
             <p>Mai întâi, în configurarea modulului, adăugați 1 la opțiunea „Custom tests" pentru ca acesta să știe să
               urmărească testele.</p>
             <p>Apoi creați o bibliotecă JS Drupal cu testele dvs. în tema sau modulul dvs., folosind <a href="/ro/instalare/#custom-tests">ghidul bibliotecii pentru scrierea testelor personalizate</a>.</p>

@@ -312,6 +312,15 @@
             若要通过这些设置控制哪些用户可以看到检查器，您可能需要调整主题以输出特定的 CSS 类，例如 <code>.user-247</code>。
           </p>
 
+          <h2 id="links">检查链接</h2>
+        <p><a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> 模块新增了盘点和监控链接的功能。链接状态报告位于 Editoria11y 仪表板下；失效、无法验证或重定向可疑的链接会在页面中以及 CKEditor、Gutenberg 和 Canvas 中以内联方式突出显示。</p>
+        <p>模块页面提供了<a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">设置链接检查器的提示</a>。需要牢记的关键一点是：与检查器的其他部分一样，Editoria11y 的链接发现是在浏览器中运行的，而不是在服务器上。只有当已登录的编辑者查看页面时，模块才会发现新链接。如果您要在现有站点上安装该模块，请务必在安装后使用 CSA 爬虫对现有页面进行一次性的链接搜索。</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="链接检查器以内联方式突出显示一个失效链接" />
+            </div>
+            <figcaption class="figure-caption col-lg-4">失效链接以及所发现的全部链接清单会显示在仪表板报告中。失效链接还会在页面中以内联方式突出显示。</figcaption>
+          </figure>
           <h2 id="dashboard">管理全站结果</h2>
           <section id="refresh">
             <h3 class="pt-3">爬取与更新结果</h3>
@@ -430,6 +439,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2>编写自定义测试</h2>
+            <p><strong>如果您使用 CSA 子模块</strong>，请先从“自定义测试”选项卡中的测试构建器入手。它可以处理基于 CSS 选择器和/或字词与短语的简单测试。</p>
+          <ul>
+            <li>点击“添加自定义测试”</li>
+            <li>为测试填写标题、提示内容和 ID。</li>
+            <li>选择要检查的元素。默认值为“标题、段落、引用块和列表”。</li>
+            <li>如果要通过 CSS 筛选或选择元素，请填写“按属性选择”字段。该字段既支持简单的选择器（<code>.example</code>），也支持相当复杂的选择器（<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>）。</li>
+            <li>如果要按文本筛选或选择，请在“按文本选择”和“排除与此文本匹配的元素”中添加字词和短语。</li>
+            <li>请注意，自定义测试默认不区分大小写。可根据需要启用“区分大小写”。</li>
+            <li>完成后，先在几个页面上测试，确认自定义测试能正常工作，然后使用 CSA 爬虫针对新测试重新检查每个页面。</li>
+          </ul>
+          <p>如果您<strong>未使用 CSA 子模块，或想编写更复杂的测试</strong>，则需要通过 JavaScript 来添加。您随时可以向我们寻求帮助。</p>
             <p>首先，在模块配置中将"自定义测试"选项设为 1，以便模块知道要监听这些测试。</p>
             <p>然后在您的主题或模块中创建一个包含自定义测试的 Drupal JavaScript 库，参考<a href="/zh/install/#custom-tests">编写自定义测试的库指南</a>。</p>
             <p>以下是普林斯顿大学提供的一个实际示例，用于对 Safe Links 发出警告的自定义测试。请注意，它通过 <code>Drupal.Ed11y.</code> 访问 Editoria11y 类。</p>

@@ -270,6 +270,15 @@
             seu tema para gerar uma classe, p. ex. <code>.user-247</code>
           </p>
 
+          <h2 id="links" data-i18n-id="s-ba42">Verificar links</h2>
+        <p data-i18n-id="s-13fa">O módulo <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> adiciona a capacidade de inventariar e monitorar links. Os relatórios de status dos links ficam no painel do Editoria11y, e links quebrados, não verificáveis ou com redirecionamentos suspeitos são destacados diretamente na página, bem como no CKEditor, Gutenberg e Canvas.</p>
+        <p data-i18n-id="s-d52a">A página do módulo traz <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">dicas para configurar o verificador de links</a>. O principal a lembrar é que, assim como o restante do verificador, a descoberta de links do Editoria11y é executada no navegador, não no servidor. O módulo só descobre novos links quando editores autenticados visualizam uma página. Se você estiver instalando o módulo em um site existente, use o rastreador CSA após a instalação para fazer uma busca única por links nas páginas existentes.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Verificador de links destacando um link quebrado na página" data-i18n-id="s-f83c" />
+            </div>
+            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-bbbc">Os links quebrados e um inventário de todos os links encontrados aparecem nos relatórios do painel. Os links quebrados também são destacados diretamente na página.</figcaption>
+          </figure>
           <h2 id="dashboard" data-i18n-id="s-f4d7">Gerenciar resultados de todo o site</h2>
           <section id="refresh">
             <h3 class="pt-3" data-i18n-id="s-012a">Rastreamento e atualização de resultados</h3>
@@ -415,6 +424,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2 data-i18n-id="s-e0f0">Escreva seus próprios testes</h2>
+            <p data-i18n-id="s-f0ef"><strong>Se você usa o submódulo CSA</strong>, comece pelo criador de testes na aba Testes personalizados. Ele permite criar testes simples baseados em seletores CSS e/ou palavras e frases.</p>
+          <ul>
+            <li data-i18n-id="s-1585">Clique em “Adicionar um teste personalizado”</li>
+            <li data-i18n-id="s-0999">Dê ao teste um título, o conteúdo da dica e um ID.</li>
+            <li data-i18n-id="s-f4ff">Selecione quais elementos você quer verificar. O padrão é “Títulos, parágrafos, citações e listas”.</li>
+            <li data-i18n-id="s-1d4d">Se quiser filtrar ou selecionar elementos por CSS, preencha o campo “Selecionar por atributos”. Ele aceita desde seletores simples (<code>.example</code>) até seletores bem complexos (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li data-i18n-id="s-b5c9">Se quiser filtrar ou selecionar por texto, adicione palavras e frases em “Selecionar por texto” e “Excluir elementos que correspondem a este texto”.</li>
+            <li data-i18n-id="s-c23b">Observe que, por padrão, os testes personalizados não diferenciam maiúsculas de minúsculas. Ative “Diferenciar maiúsculas de minúsculas” quando necessário.</li>
+            <li data-i18n-id="s-3134">Quando terminar e tiver testado algumas páginas para garantir que o teste personalizado funciona, use o rastreador CSA para verificar novamente cada página com o seu novo teste.</li>
+          </ul>
+          <p data-i18n-id="s-89d5">Se você <strong>não usa o submódulo CSA ou quer escrever um teste mais complexo</strong>, precisará adicioná-lo usando JavaScript. Você sempre pode nos pedir ajuda com isso.</p>
             <p data-i18n-id="s-6ece">Primeiro, na configuração do módulo, adicione 1 às opções de "Testes personalizados" para que o módulo
               saiba que deve monitorar os testes.</p>
             <p data-i18n-id="s-4316">Em seguida, crie uma biblioteca JS do Drupal com seus testes no seu tema ou módulo, usando o <a href="/en/install/#custom-tests">guia da biblioteca para criação de testes personalizados</a>.</p>

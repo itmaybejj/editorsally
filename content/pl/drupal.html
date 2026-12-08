@@ -270,6 +270,15 @@
             dostosowanie motywu tak, aby wypisywał klasę, np. <code>.user-247</code>
           </p>
 
+          <h2 id="links" data-i18n-id="s-ba42">Sprawdzanie linków</h2>
+        <p data-i18n-id="s-13fa">Moduł <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> umożliwia inwentaryzację i monitorowanie linków. Raporty o stanie linków znajdują się w panelu Editoria11y, a linki niedziałające, niemożliwe do zweryfikowania lub podejrzanie przekierowywane są wyróżniane bezpośrednio na stronie oraz w CKEditor, Gutenberg i Canvas.</p>
+        <p data-i18n-id="s-d52a">Na stronie modułu znajdziesz <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">wskazówki dotyczące konfiguracji sprawdzania linków</a>. Najważniejsze jest to, że – podobnie jak reszta narzędzia – wykrywanie linków w Editoria11y odbywa się w przeglądarce, a nie na serwerze. Moduł wykrywa nowe linki tylko wtedy, gdy zalogowani redaktorzy wyświetlają stronę. Jeśli instalujesz go w istniejącym serwisie, koniecznie użyj po instalacji crawlera CSA, aby jednorazowo wyszukać linki na istniejących stronach.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Narzędzie do sprawdzania linków wyróżniające niedziałający link bezpośrednio na stronie" data-i18n-id="s-f83c" />
+            </div>
+            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-bbbc">Niedziałające linki oraz spis wszystkich znalezionych linków pojawiają się w raportach w panelu. Niedziałające linki są też wyróżniane bezpośrednio na stronie.</figcaption>
+          </figure>
           <h2 id="dashboard" data-i18n-id="s-f4d7">Zarządzanie wynikami w całym serwisie</h2>
           <section id="refresh">
             <h3 class="pt-3" data-i18n-id="s-012a">Crawlowanie i aktualizacja wyników</h3>
@@ -415,6 +424,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2 data-i18n-id="s-e0f0">Napisz własne testy</h2>
+            <p data-i18n-id="s-f0ef"><strong>Jeśli korzystasz z submodułu CSA</strong>, zacznij od kreatora testów na zakładce Custom Tests. Obsługuje on proste testy oparte na selektorach CSS i/lub słowach i frazach.</p>
+          <ul>
+            <li data-i18n-id="s-1585">Kliknij „Add a custom test”.</li>
+            <li data-i18n-id="s-0999">Nadaj testowi tytuł, treść wskazówki i identyfikator.</li>
+            <li data-i18n-id="s-f4ff">Wybierz, które elementy mają być sprawdzane. Domyślnie jest to „Headings, Paragraphs, Blockquotes and Lists”.</li>
+            <li data-i18n-id="s-1d4d">Jeśli chcesz filtrować lub wybierać elementy za pomocą CSS, wypełnij pole „Select by Attributes”. Przyjmuje ono wszystko – od prostych selektorów (<code>.example</code>) po dość złożone (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li data-i18n-id="s-b5c9">Jeśli chcesz filtrować lub wybierać elementy według tekstu, dodaj słowa i frazy w polach „Select by text” oraz „Exclude elements that match this text”.</li>
+            <li data-i18n-id="s-c23b">Pamiętaj, że testy niestandardowe domyślnie nie rozróżniają wielkości liter. W razie potrzeby włącz opcję „case sensitive”.</li>
+            <li data-i18n-id="s-3134">Gdy skończysz i sprawdzisz na kilku stronach, że test niestandardowy działa, użyj crawlera CSA, aby ponownie sprawdzić każdą stronę pod kątem nowego testu.</li>
+          </ul>
+          <p data-i18n-id="s-89d5">Jeśli <strong>nie korzystasz z submodułu CSA lub chcesz napisać bardziej złożony test</strong>, musisz dodać go za pomocą JavaScript. Zawsze możesz poprosić nas o pomoc.</p>
             <p data-i18n-id="s-6ece">Najpierw w konfiguracji modułu dodaj 1 do opcji „Custom tests", aby wiedział, że ma oczekiwać na testy.
             </p>
             <p data-i18n-id="s-4316">Następnie utwórz bibliotekę JS Drupal ze swoimi testami w motywie lub module, korzystając z <a href="/en/install/#custom-tests">przewodnika biblioteki do pisania własnych testów</a>.</p>

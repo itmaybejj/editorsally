@@ -233,6 +233,15 @@
             チェッカーを表示するユーザーを制御するためにこれらを使用する場合、テーマを調整してクラスを出力する必要があるかもしれません。例：<code>.user-247</code>
           </p>
 
+          <h2 id="links" data-i18n-id="s-ba42">リンクのチェック</h2>
+        <p data-i18n-id="s-13fa"><a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> モジュールを使うと、リンクを一覧化して監視できるようになります。リンクのステータスレポートは Editoria11y ダッシュボードに表示され、リンク切れ、検証できないリンク、不審なリダイレクトのあるリンクは、ページ上や CKEditor、Gutenberg、Canvas 内でインラインで強調表示されます。</p>
+        <p data-i18n-id="s-d52a">モジュールページには<a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">リンクチェッカーの設定に関するヒント</a>が掲載されています。重要なのは、チェッカーの他の機能と同様に、Editoria11y のリンク検出がサーバーではなくブラウザー上で実行されるという点です。モジュールが新しいリンクを検出するのは、ログイン中の編集者がページを表示したときだけです。既存のサイトにインストールする場合は、インストール後に必ず CSA クローラーを使い、既存ページのリンクを一度まとめて検索してください。</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="リンク切れをインラインで強調表示しているリンクチェッカー" data-i18n-id="s-f83c" />
+            </div>
+            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-bbbc">リンク切れと、検出されたすべてのリンクの一覧は、ダッシュボードのレポートに表示されます。リンク切れはページ上でもインラインで強調表示されます。</figcaption>
+          </figure>
           <h2 id="dashboard" data-i18n-id="s-f4d7">サイト全体の結果を管理する</h2>
           <section id="refresh">
             <h3 class="pt-3" data-i18n-id="s-012a">クロールと結果の更新</h3>
@@ -356,6 +365,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2 data-i18n-id="s-e0f0">独自のテストを記述する</h2>
+            <p data-i18n-id="s-f0ef"><strong>CSA サブモジュールを使用している場合</strong>は、まず「カスタムテスト」タブのテストビルダーを使いましょう。CSS セレクターや単語・フレーズ（またはその両方）に基づくシンプルなテストを作成できます。</p>
+          <ul>
+            <li data-i18n-id="s-1585">「カスタムテストを追加」をクリックします。</li>
+            <li data-i18n-id="s-0999">テストのタイトル、ヒントの内容、ID を入力します。</li>
+            <li data-i18n-id="s-f4ff">チェックする要素を選択します。デフォルトは「見出し、段落、引用ブロック、リスト」です。</li>
+            <li data-i18n-id="s-1d4d">CSS で要素を絞り込んだり選択したりする場合は、「属性で選択」フィールドに入力します。シンプルなセレクター（<code>.example</code>）から、かなり複雑なセレクター（<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>）まで指定できます。</li>
+            <li data-i18n-id="s-b5c9">テキストで絞り込んだり選択したりする場合は、「テキストで選択」と「このテキストに一致する要素を除外」に単語やフレーズを追加します。</li>
+            <li data-i18n-id="s-c23b">カスタムテストは、デフォルトでは大文字と小文字を区別しない点に注意してください。必要に応じて「大文字と小文字を区別」を有効にします。</li>
+            <li data-i18n-id="s-3134">完了したら、いくつかのページでカスタムテストが正しく動作することを確認したうえで、CSA クローラーを使って各ページを新しいテストで再チェックします。</li>
+          </ul>
+          <p data-i18n-id="s-89d5"><strong>CSA サブモジュールを使用していない場合や、より複雑なテストを作成したい場合</strong>は、JavaScript を使ってテストを追加する必要があります。お困りの際は、いつでもお気軽にご相談ください。</p>
             <p data-i18n-id="s-6ece">まず、モジュールの設定で「カスタムテスト」オプションに 1 を追加し、テストを監視するよう設定します。</p>
             <p data-i18n-id="s-4316">次に、<a href="/en/install/#custom-tests">カスタムテストの記述に関するライブラリガイド</a>を参照して、テーマまたはモジュールにテストを含む Drupal JS
               ライブラリを作成します。</p>

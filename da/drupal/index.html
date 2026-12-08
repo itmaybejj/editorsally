@@ -357,6 +357,15 @@
             til at udskrive en klasse, f.eks. <code>.user-247</code>
           </p>
 
+          <h2 id="links">Tjek links</h2>
+        <p>Modulet <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> gør det muligt at registrere og overvåge links. Rapporter om linkstatus findes under Editoria11y-dashboardet, og links, der er brudte, ikke kan verificeres eller omdirigeres mistænkeligt, fremhæves direkte på siden samt i CKEditor, Gutenberg og Canvas.</p>
+        <p>Modulsiden har <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">tips til opsætning af linkcheckeren</a>. Det vigtigste at huske er, at Editoria11y – ligesom resten af værktøjet – finder links i browseren, ikke på serveren. Modulet finder kun nye links, når indloggede redaktører ser en side. Hvis du installerer det på et eksisterende websted, så husk at bruge CSA-crawleren efter installationen til en engangssøgning efter links på de eksisterende sider.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Linkcheckeren fremhæver et brudt link direkte på siden" />
+            </div>
+            <figcaption class="figure-caption col-lg-4">Brudte links og en oversigt over alle fundne links vises i dashboardets rapporter. Brudte links fremhæves også direkte på siden.</figcaption>
+          </figure>
           <h2 id="dashboard">Administrer resultater for hele webstedet</h2>
           <section id="refresh">
             <h3 class="pt-3">Crawling og opdatering af resultater</h3>
@@ -503,6 +512,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2>Skriv dine egne tests</h2>
+            <p><strong>Hvis du bruger CSA-undermodulet</strong>, så start med testbyggeren under fanen Brugerdefinerede tests. Den kan håndtere enkle tests baseret på CSS-selektorer og/eller ord og sætninger.</p>
+          <ul>
+            <li>Klik på »Tilføj en brugerdefineret test«</li>
+            <li>Giv testen en titel, tekst til tippet og et ID.</li>
+            <li>Vælg, hvilke elementer der skal kontrolleres. Standard er »Overskrifter, afsnit, citatblokke og lister«.</li>
+            <li>Hvis du vil filtrere eller vælge elementer med CSS, så udfyld feltet »Vælg efter attributter«. Det accepterer alt fra enkle selektorer (<code>.example</code>) til ret komplekse selektorer (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li>Hvis du vil filtrere eller vælge efter tekst, så tilføj ord og sætninger i »Vælg efter tekst« og »Udelad elementer, der matcher denne tekst«.</li>
+            <li>Bemærk, at de brugerdefinerede tests som standard ikke skelner mellem store og små bogstaver. Aktivér »Skeln mellem store og små bogstaver« efter behov.</li>
+            <li>Når du er færdig og har testet nogle sider for at sikre, at den brugerdefinerede test virker, så brug CSA-crawleren til at tjekke alle sider igen med din nye test.</li>
+          </ul>
+          <p>Hvis du <strong>ikke bruger CSA-undermodulet eller vil skrive en mere kompleks test</strong>, skal du tilføje den med JavaScript. Du kan altid bede os om hjælp til det.</p>
             <p>F&oslash;rst skal du i modulkonfigurationen tilf&oslash;je 1 til indstillingen &quot;Brugerdefinerede
               tests&quot;, s&aring; det ved, at det skal holde &oslash;je med testene.</p>
             <p>Opret derefter et Drupal JavaScript-bibliotek med dine tests i dit tema eller modul ved hj&aelig;lp af <a href="/da/install/#custom-tests">bibliotekets guide til at skrive brugerdefinerede tests</a>.</p>

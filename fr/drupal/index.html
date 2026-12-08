@@ -363,6 +363,15 @@
             peut-être ajuster votre thème pour générer une classe, par ex. <code>.user-247</code>
           </p>
 
+          <h2 id="links">Vérifier les liens</h2>
+        <p>Le module <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> permet d’inventorier et de surveiller les liens. Les rapports sur l’état des liens se trouvent dans le tableau de bord d’Editoria11y, et les liens cassés, invérifiables ou redirigés de manière suspecte sont mis en évidence directement dans la page, ainsi que dans CKEditor, Gutenberg et Canvas.</p>
+        <p>La page du module propose des <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">conseils pour configurer le vérificateur de liens</a>. L’essentiel à retenir : comme le reste du vérificateur, la détection des liens d’Editoria11y s’exécute dans le navigateur, et non sur le serveur. Le module ne découvre de nouveaux liens que lorsque des éditeurs connectés consultent une page. Si vous l’installez sur un site existant, pensez à utiliser le robot d’exploration CSA après l’installation pour effectuer une recherche ponctuelle des liens sur les pages existantes.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Le vérificateur de liens met en évidence un lien cassé directement dans la page" />
+            </div>
+            <figcaption class="figure-caption col-lg-4">Les liens cassés, ainsi qu’un inventaire de tous les liens trouvés, apparaissent dans les rapports du tableau de bord. Les liens cassés sont également mis en évidence directement dans la page.</figcaption>
+          </figure>
           <h2 id="dashboard">Gérer les résultats à l'échelle du site</h2>
           <section id="refresh">
             <h3 class="pt-3">Exploration et mise à jour des résultats</h3>
@@ -513,6 +522,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2>Écrire vos propres tests</h2>
+            <p><strong>Si vous utilisez le sous-module CSA</strong>, commencez par le générateur de tests de l’onglet « Tests personnalisés ». Il permet de créer des tests simples basés sur des sélecteurs CSS et/ou des mots et expressions.</p>
+          <ul>
+            <li>Cliquez sur « Ajouter un test personnalisé ».</li>
+            <li>Donnez au test un titre, un texte d’astuce et un identifiant.</li>
+            <li>Sélectionnez les éléments à vérifier. Par défaut : « Titres, paragraphes, citations et listes ».</li>
+            <li>Pour filtrer ou sélectionner des éléments par CSS, remplissez le champ « Sélectionner par attributs ». Il accepte aussi bien des sélecteurs simples (<code>.example</code>) que des sélecteurs assez complexes (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li>Pour filtrer ou sélectionner par texte, ajoutez des mots et expressions dans « Sélectionner par texte » et « Exclure les éléments correspondant à ce texte ».</li>
+            <li>Notez que les tests personnalisés ignorent la casse par défaut. Activez « Sensible à la casse » si nécessaire.</li>
+            <li>Une fois terminé, et après avoir testé quelques pages pour vous assurer que le test personnalisé fonctionne, utilisez le robot d’exploration CSA pour revérifier chaque page avec votre nouveau test.</li>
+          </ul>
+          <p>Si vous <strong>n’utilisez pas le sous-module CSA ou souhaitez écrire un test plus complexe</strong>, vous devrez l’ajouter en JavaScript. N’hésitez pas à nous demander de l’aide.</p>
             <p>D'abord, dans la configuration du module, ajoutez 1 aux options « Tests personnalisés » pour qu'il sache
               surveiller les tests.</p>
             <p>Ensuite, créez une bibliothèque JavaScript Drupal avec vos tests dans votre thème ou module, en utilisant

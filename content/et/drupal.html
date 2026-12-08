@@ -253,6 +253,15 @@
             Kui soovite seda kasutada selleks, et kontrollida, millised kasutajad kontrollijat näevad, peate võib-olla kohandama oma teemat klassi väljastamiseks, nt <code>.user-247</code>
           </p>
 
+          <h2 id="links" data-i18n-id="s-ba42">Linkide kontrollimine</h2>
+        <p data-i18n-id="s-13fa">Moodul <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> võimaldab linke inventeerida ja jälgida. Linkide olekuaruanded asuvad Editoria11y armatuurlaual ning katkised, kontrollimatud või kahtlaselt ümbersuunatud lingid tõstetakse esile otse lehel, samuti CKEditoris, Gutenbergis ja Canvases.</p>
+        <p data-i18n-id="s-d52a">Mooduli lehel on <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">näpunäited lingikontrolli seadistamiseks</a>. Peamine, mida meeles pidada: nagu ülejäänud kontrollija, tuvastab ka Editoria11y linke brauseris, mitte serveris. Moodul leiab uusi linke ainult siis, kui sisseloginud toimetajad lehte vaatavad. Kui paigaldate mooduli olemasolevale saidile, kasutage pärast paigaldamist kindlasti CSA roomajat, et olemasolevatelt lehtedelt lingid ühekordselt üles leida.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Lingikontroll tõstab katkise lingi otse lehel esile" data-i18n-id="s-f83c" />
+            </div>
+            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-bbbc">Katkised lingid ja kõigi leitud linkide loend kuvatakse armatuurlaua aruannetes. Katkised lingid tõstetakse esile ka otse lehel.</figcaption>
+          </figure>
           <h2 id="dashboard" data-i18n-id="s-f4d7">Halda ülelaiuseid tulemusi</h2>
           <section id="refresh">
             <h3 class="pt-3" data-i18n-id="s-012a">Roomamine ja tulemuste uuendamine</h3>
@@ -367,6 +376,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2 data-i18n-id="s-e0f0">Kirjutage oma testid</h2>
+            <p data-i18n-id="s-f0ef"><strong>Kui kasutate CSA alammoodulit</strong>, alustage vahekaardil Kohandatud testid olevast testikoostajast. Sellega saab luua lihtsaid teste, mis põhinevad CSS-selektoritel ja/või sõnadel ja fraasidel.</p>
+          <ul>
+            <li data-i18n-id="s-1585">Klõpsake „Lisa kohandatud test“</li>
+            <li data-i18n-id="s-0999">Andke testile pealkiri, vihje sisu ja ID.</li>
+            <li data-i18n-id="s-f4ff">Valige, milliseid elemente soovite kontrollida. Vaikimisi on valitud „Pealkirjad, lõigud, tsitaadiplokid ja loendid“.</li>
+            <li data-i18n-id="s-1d4d">Kui soovite elemente CSS-i abil filtreerida või valida, täitke väli „Vali atribuutide järgi“. See aktsepteerib nii lihtsaid selektoreid (<code>.example</code>) kui ka üsna keerukaid selektoreid (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li data-i18n-id="s-b5c9">Kui soovite filtreerida või valida teksti järgi, lisage sõnu ja fraase väljadele „Vali teksti järgi“ ja „Välista sellele tekstile vastavad elemendid“.</li>
+            <li data-i18n-id="s-c23b">Pange tähele, et kohandatud testid ei erista vaikimisi suur- ja väiketähti. Vajaduse korral lülitage sisse valik „tõstutundlik“.</li>
+            <li data-i18n-id="s-3134">Kui olete valmis ja mõnel lehel veendunud, et kohandatud test töötab, kasutage CSA roomajat, et kõik lehed uue testiga uuesti üle kontrollida.</li>
+          </ul>
+          <p data-i18n-id="s-89d5">Kui <strong>te ei kasuta CSA alammoodulit või soovite kirjutada keerukamat testi</strong>, tuleb see lisada JavaScripti abil. Selles võite alati meilt abi küsida.</p>
             <p data-i18n-id="s-6ece">Kõigepealt lisage mooduli konfiguratsioonis 1 „Kohandatud testide" suvanditele, et see teaks
               testidele oodata.</p>
             <p data-i18n-id="s-4316">Seejärel looge Drupali JS teek oma testidega oma teemas või moodulis, kasutades <a href="/en/install/#custom-tests">teegi juhendit kohandatud testide kirjutamiseks</a>.</p>

@@ -255,6 +255,15 @@
             o clasă, de exemplu <code>.user-247</code>
           </p>
 
+          <h2 id="links" data-i18n-id="s-ba42">Verificarea linkurilor</h2>
+        <p data-i18n-id="s-13fa">Modulul <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> adaugă posibilitatea de a inventaria și monitoriza linkurile. Rapoartele privind starea linkurilor se află în panoul Editoria11y, iar linkurile nefuncționale, neverificabile sau redirecționate în mod suspect sunt evidențiate direct în pagină, precum și în CKEditor, Gutenberg și Canvas.</p>
+        <p data-i18n-id="s-d52a">Pagina modulului conține <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">sfaturi pentru configurarea verificatorului de linkuri</a>. Principalul lucru de reținut este că, la fel ca restul verificatorului, descoperirea linkurilor în Editoria11y rulează în browser, nu pe server. Modulul descoperă linkuri noi doar atunci când editorii autentificați vizualizează o pagină. Dacă îl instalați pe un site existent, folosiți crawler-ul CSA după instalare pentru a căuta o singură dată linkurile din paginile existente.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Verificatorul de linkuri evidențiind direct în pagină un link nefuncțional" data-i18n-id="s-f83c" />
+            </div>
+            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-bbbc">Linkurile nefuncționale, împreună cu un inventar al tuturor linkurilor găsite, apar în rapoartele din panou. Linkurile nefuncționale sunt evidențiate și direct în pagină.</figcaption>
+          </figure>
           <h2 id="dashboard" data-i18n-id="s-f4d7">Gestionați rezultatele la nivel de site</h2>
           <section id="refresh">
             <h3 class="pt-3" data-i18n-id="s-012a">Parcurgerea cu crawler a site-ului și actualizarea rezultatelor</h3>
@@ -390,6 +399,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2 data-i18n-id="s-e0f0">Scrieți propriile teste</h2>
+            <p data-i18n-id="s-f0ef"><strong>Dacă folosiți submodulul CSA</strong>, începeți cu generatorul de teste din fila Custom Tests. Acesta poate gestiona teste simple bazate pe selectori CSS și/sau pe cuvinte și expresii.</p>
+          <ul>
+            <li data-i18n-id="s-1585">Faceți clic pe „Add a custom test”</li>
+            <li data-i18n-id="s-0999">Dați testului un titlu, un conținut pentru sfat și un ID.</li>
+            <li data-i18n-id="s-f4ff">Selectați elementele pe care doriți să le verificați. Valoarea implicită este „Headings, Paragraphs, Blockquotes and Lists”.</li>
+            <li data-i18n-id="s-1d4d">Dacă doriți să filtrați sau să selectați elemente după CSS, completați câmpul „Select by Attributes”. Acesta acceptă orice, de la selectori simpli (<code>.example</code>) până la selectori destul de complecși (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li data-i18n-id="s-b5c9">Dacă doriți să filtrați sau să selectați după text, adăugați cuvinte și expresii în „Select by text” și „Exclude elements that match this text”.</li>
+            <li data-i18n-id="s-c23b">Rețineți că, implicit, testele personalizate nu fac diferența între majuscule și minuscule. Activați „case sensitive” după caz.</li>
+            <li data-i18n-id="s-3134">După ce ați terminat și ați testat câteva pagini pentru a vă asigura că testul personalizat funcționează, folosiți crawler-ul CSA pentru a reverifica fiecare pagină cu noul test.</li>
+          </ul>
+          <p data-i18n-id="s-89d5">Dacă <strong>nu folosiți submodulul CSA sau doriți să scrieți un test mai complex</strong>, va trebui să îl adăugați folosind JavaScript. Ne puteți cere oricând ajutorul în acest sens.</p>
             <p data-i18n-id="s-6ece">Mai întâi, în configurarea modulului, adăugați 1 la opțiunea „Custom tests" pentru ca acesta să știe să
               urmărească testele.</p>
             <p data-i18n-id="s-4316">Apoi creați o bibliotecă JS Drupal cu testele dvs. în tema sau modulul dvs., folosind <a href="/en/install/#custom-tests">ghidul bibliotecii pentru scrierea testelor personalizate</a>.</p>

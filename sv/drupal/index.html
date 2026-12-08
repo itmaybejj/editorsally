@@ -350,6 +350,15 @@
             för att mata ut en klass, t.ex. <code>.user-247</code>
           </p>
 
+          <h2 id="links">Kontrollera länkar</h2>
+        <p>Modulen <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> gör det möjligt att inventera och övervaka länkar. Rapporter om länkstatus finns under Editoria11y-kontrollpanelen, och länkar som är trasiga, inte går att verifiera eller omdirigeras på ett misstänkt sätt markeras direkt på sidan samt i CKEditor, Gutenberg och Canvas.</p>
+        <p>Modulsidan har <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">tips för att konfigurera länkkontrollen</a>. Det viktigaste att komma ihåg är att Editoria11y, precis som resten av kontrollverktyget, hittar länkar i webbläsaren, inte på servern. Modulen hittar bara nya länkar när inloggade redaktörer visar en sida. Om du installerar den på en befintlig webbplats ska du se till att köra CSA-crawlern efter installationen för att en gång söka igenom befintliga sidor efter länkar.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Länkkontrollen markerar en trasig länk direkt på sidan" />
+            </div>
+            <figcaption class="figure-caption col-lg-4">Trasiga länkar och en förteckning över alla hittade länkar visas i kontrollpanelens rapporter. Trasiga länkar markeras också direkt på sidan.</figcaption>
+          </figure>
           <h2 id="dashboard">Hantera webbplatsövergripande resultat</h2>
           <section id="refresh">
             <h3 class="pt-3">Genomsökning och uppdatering av resultat</h3>
@@ -495,6 +504,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2>Skriv dina egna tester</h2>
+            <p><strong>Om du använder CSA-undermodulen</strong> börjar du med testbyggaren på fliken Anpassade tester. Den klarar enkla tester baserade på CSS-selektorer och/eller ord och fraser.</p>
+          <ul>
+            <li>Klicka på ”Lägg till ett anpassat test”</li>
+            <li>Ge testet en titel, tipsinnehåll och ett ID.</li>
+            <li>Välj vilka element du vill kontrollera. Standard är ”Rubriker, stycken, blockcitat och listor”.</li>
+            <li>Om du vill filtrera eller välja element med CSS fyller du i fältet ”Välj efter attribut”. Det accepterar allt från enkla selektorer (<code>.example</code>) till ganska komplexa selektorer (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li>Om du vill filtrera eller välja efter text lägger du till ord och fraser i ”Välj efter text” och ”Exkludera element som matchar den här texten”.</li>
+            <li>Observera att de anpassade testerna som standard inte skiljer på versaler och gemener. Aktivera ”Skiftlägeskänslig” vid behov.</li>
+            <li>När du är klar och har testat några sidor för att säkerställa att det anpassade testet fungerar använder du CSA-crawlern för att kontrollera varje sida igen med ditt nya test.</li>
+          </ul>
+          <p>Om du <strong>inte använder CSA-undermodulen eller vill skriva ett mer komplext test</strong> behöver du lägga till det med JavaScript. Du kan alltid be oss om hjälp med detta.</p>
             <p>Lägg först till 1 i modulkonfigurationens alternativ "Anpassade tester" så att den vet att
               hålla utkik efter testerna.</p>
             <p>Skapa sedan ett Drupal JavaScript-bibliotek med dina tester i ditt tema eller din modul med hjälp av <a href="/sv/installation/#custom-tests">bibliotekets guide för att skriva anpassade tester</a>.</p>

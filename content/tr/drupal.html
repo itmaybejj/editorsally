@@ -233,6 +233,15 @@
             Hangi kullanıcıların denetleyiciyi göreceğini kontrol etmek için bunları kullanmak istiyorsanız, temanızı bir sınıf çıkarmak için ayarlamanız gerekebilir, örneğin <code>.user-247</code>
           </p>
 
+          <h2 id="links" data-i18n-id="s-ba42">Bağlantıları denetleme</h2>
+        <p data-i18n-id="s-13fa"><a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> modülü, bağlantıların envanterini çıkarma ve izleme olanağı ekler. Bağlantı durumu raporları Editoria11y kontrol panelinde yer alır; bozuk, doğrulanamayan veya şüpheli biçimde yönlendirilen bağlantılar ise doğrudan sayfada ve ayrıca CKEditor, Gutenberg ve Canvas içinde vurgulanır.</p>
+        <p data-i18n-id="s-d52a">Modül sayfasında <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">bağlantı denetleyicisini kurmaya yönelik ipuçları</a> bulunur. Unutulmaması gereken en önemli nokta, denetleyicinin geri kalanı gibi Editoria11y'nin bağlantı keşfinin de sunucuda değil, tarayıcıda çalışmasıdır. Modül, yeni bağlantıları yalnızca oturum açmış editörler bir sayfayı görüntülediğinde keşfeder. Modülü mevcut bir siteye kuruyorsanız, mevcut sayfalardaki bağlantıları bir kerelik taramak için kurulumdan sonra mutlaka CSA tarayıcısını kullanın.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Bağlantı denetleyicisi bozuk bir bağlantıyı metin içinde vurguluyor" data-i18n-id="s-f83c" />
+            </div>
+            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-bbbc">Bozuk bağlantılar ve bulunan tüm bağlantıların envanteri kontrol paneli raporlarında görünür. Bozuk bağlantılar ayrıca doğrudan sayfada da vurgulanır.</figcaption>
+          </figure>
           <h2 id="dashboard" data-i18n-id="s-f4d7">Site genelinde sonuçları yönetin</h2>
           <section id="refresh">
             <h3 class="pt-3" data-i18n-id="s-012a">Sonuçları tarama ve güncelleme</h3>
@@ -343,6 +352,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2 data-i18n-id="s-e0f0">Kendi testlerinizi yazın</h2>
+            <p data-i18n-id="s-f0ef"><strong>CSA alt modülünü kullanıyorsanız</strong>, “Özel testler” sekmesindeki test oluşturucuyla başlayın. Bu araç, CSS seçicilerine ve/veya kelime ve ifadelere dayalı basit testleri oluşturabilir.</p>
+          <ul>
+            <li data-i18n-id="s-1585">“Özel test ekle” düğmesine tıklayın</li>
+            <li data-i18n-id="s-0999">Teste bir başlık, ipucu içeriği ve kimlik (ID) verin.</li>
+            <li data-i18n-id="s-f4ff">Hangi öğelerin denetlenmesini istediğinizi seçin. Varsayılan seçenek “Başlıklar, Paragraflar, Alıntı Blokları ve Listeler”dir.</li>
+            <li data-i18n-id="s-1d4d">Öğeleri CSS ile filtrelemek veya seçmek istiyorsanız “Niteliklere göre seç” alanını doldurun. Bu alan, basit seçicilerden (<code>.example</code>) oldukça karmaşık seçicilere (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>) kadar her şeyi kabul eder.</li>
+            <li data-i18n-id="s-b5c9">Metne göre filtrelemek veya seçmek istiyorsanız “Metne göre seç” ve “Bu metinle eşleşen öğeleri hariç tut” alanlarına kelime ve ifadeler ekleyin.</li>
+            <li data-i18n-id="s-c23b">Özel testlerin varsayılan olarak büyük/küçük harf ayrımı yapmadığını unutmayın. Gerektiğinde “Büyük/küçük harfe duyarlı” seçeneğini etkinleştirin.</li>
+            <li data-i18n-id="s-3134">İşiniz bittiğinde ve özel testin çalıştığından emin olmak için birkaç sayfayı denedikten sonra, her sayfayı yeni testinize göre yeniden denetlemek için CSA tarayıcısını kullanın.</li>
+          </ul>
+          <p data-i18n-id="s-89d5"><strong>CSA alt modülünü kullanmıyorsanız veya daha karmaşık bir test yazmak istiyorsanız</strong>, testi JavaScript ile eklemeniz gerekir. Bu konuda her zaman bizden yardım isteyebilirsiniz.</p>
             <p data-i18n-id="s-6ece">Öncelikle modül yapılandırmasında testleri izlemesini bildirmek için "Özel testler" seçeneğine 1 ekleyin.</p>
             <p data-i18n-id="s-4316">Ardından <a href="/en/install/#custom-tests">özel test yazma kütüphane kılavuzunu</a> kullanarak testlerinizi içeren bir Drupal JS kütüphanesi oluşturun.</p>
             <p data-i18n-id="s-b4ea">Safe Links için özel bir test olan Princeton'dan çalışan bir örnek. Editoria11y sınıfına <code>Drupal.Ed11y.</code> aracılığıyla eriştiğine dikkat edin.</p>

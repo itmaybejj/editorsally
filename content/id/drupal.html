@@ -258,6 +258,15 @@
             menghasilkan kelas, mis. <code>.user-247</code>
           </p>
 
+          <h2 id="links" data-i18n-id="s-ba42">Periksa tautan</h2>
+        <p data-i18n-id="s-13fa">Modul <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> menambahkan kemampuan untuk menginventarisasi dan memantau tautan. Laporan status tautan tersedia di dasbor Editoria11y, dan tautan yang rusak, tidak dapat diverifikasi, atau dialihkan secara mencurigakan disorot langsung di halaman, serta di CKEditor, Gutenberg, dan Canvas.</p>
+        <p data-i18n-id="s-d52a">Halaman modul berisi <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">tips untuk menyiapkan pemeriksa tautan</a>. Hal terpenting yang perlu diingat: seperti bagian lain dari pemeriksa ini, penemuan tautan Editoria11y berjalan di browser, bukan di server. Modul hanya menemukan tautan baru saat editor yang sedang login melihat sebuah halaman. Jika Anda memasangnya di situs yang sudah ada, pastikan untuk menjalankan crawler CSA setelah instalasi guna melakukan pencarian tautan satu kali pada halaman-halaman yang sudah ada.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid" height="1088" width="2237" alt="Pemeriksa tautan menyorot tautan rusak langsung di halaman" data-i18n-id="s-f83c" />
+            </div>
+            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-bbbc">Tautan rusak, beserta inventaris semua tautan yang ditemukan, muncul di laporan dasbor. Tautan rusak juga disorot langsung di halaman.</figcaption>
+          </figure>
           <h2 id="dashboard" data-i18n-id="s-f4d7">Kelola hasil seluruh situs</h2>
           <section id="refresh">
             <h3 class="pt-3" data-i18n-id="s-012a">Crawling dan pembaruan hasil</h3>
@@ -396,6 +405,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
           <section id="custom-tests">
             <h2 data-i18n-id="s-e0f0">Tulis pengujian Anda sendiri</h2>
+            <p data-i18n-id="s-f0ef"><strong>Jika Anda menggunakan submodul CSA</strong>, mulailah dengan pembuat pengujian di tab Custom Tests. Alat ini dapat menangani pengujian sederhana berdasarkan selektor CSS dan/atau kata dan frasa.</p>
+          <ul>
+            <li data-i18n-id="s-1585">Klik "Add a custom test"</li>
+            <li data-i18n-id="s-0999">Beri pengujian sebuah judul, isi tips, dan ID.</li>
+            <li data-i18n-id="s-f4ff">Pilih elemen yang ingin diperiksa. Bawaannya adalah "Headings, Paragraphs, Blockquotes and Lists."</li>
+            <li data-i18n-id="s-1d4d">Jika Anda ingin memfilter atau memilih elemen berdasarkan CSS, isi kolom "Select by Attributes". Kolom ini menerima apa saja, mulai dari selektor sederhana (<code>.example</code>) hingga selektor yang cukup rumit (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li data-i18n-id="s-b5c9">Jika Anda ingin memfilter atau memilih berdasarkan teks, tambahkan kata dan frasa ke "Select by text" dan "Exclude elements that match this text."</li>
+            <li data-i18n-id="s-c23b">Perhatikan bahwa pengujian kustom secara bawaan tidak membedakan huruf besar dan kecil. Aktifkan "case sensitive" bila diperlukan.</li>
+            <li data-i18n-id="s-3134">Setelah selesai, dan setelah menguji beberapa halaman untuk memastikan pengujian kustom berfungsi, gunakan crawler CSA untuk memeriksa ulang setiap halaman dengan pengujian baru Anda.</li>
+          </ul>
+          <p data-i18n-id="s-89d5">Jika Anda <strong>tidak menggunakan submodul CSA atau ingin menulis pengujian yang lebih rumit</strong>, Anda perlu menambahkannya menggunakan JavaScript. Anda selalu dapat meminta bantuan kami untuk hal ini.</p>
             <p data-i18n-id="s-6ece">Pertama, dalam konfigurasi modul, tambahkan 1 ke opsi "Custom tests" agar ia tahu untuk
               memantau pengujian.</p>
             <p data-i18n-id="s-4316">Kemudian buat perpustakaan JS Drupal dengan pengujian Anda di tema atau modul Anda, menggunakan <a href="/en/install/#custom-tests">panduan perpustakaan untuk menulis pengujian kustom</a>.</p>
