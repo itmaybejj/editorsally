@@ -288,6 +288,16 @@
           a class, e.g. <code>.user-247</code>
         </p>
 
+        <h2 id="links">Check links</h2>
+        <p>The <a href="https://www.drupal.org/project/editoria11y_linkchecker">Editoria11y Link Checker</a> module adds the ability to inventory and monitor links. Link status reports live under the Editoria11y dashboard, and broken, unverifiable or suspiciously redirected links are highlighted inline in the page, and in CKEditor, Gutenberg and Canvas.</p>
+        <p>The module page has <a href="https://www.drupal.org/project/editoria11y_linkchecker#user-content-initial-setup">tips for setting up the link checker</a>. The key thing to remember is that, like the rest of the checker, Editoria11y link discovery runs in browser, not on the server. The module only discovers new links when logged-in editors view a page. If you are installing it on an existing site, be sure to use the CSA crawler after installation to do a one-time search for links on existing pages.</p>
+        <figure class="figure my-4 row">
+            <div class="col-lg-8">
+              <img loading="lazy" src="/assets/images/this link is borken-1.png" class="rounded border figure-img img-fluid"
+                height="1088" width="2237" alt="Link checker highlighting a broken link inline" data-i18n-id="s-ee36" />
+            </div>
+            <figcaption class="figure-caption col-lg-4" data-i18n-id="s-8e69">Broken links, and an inventory of all links found, appear in dashboard reports. Broken links are also highlighted inline in the page.</figcaption>
+          </figure>
         <h2 id="dashboard" data-i18n-id="s-f4d7">Manage site-wide results</h2>
         <section id="refresh">
           <h3 class="pt-3" data-i18n-id="s-012a">Crawling and updating results</h3>
