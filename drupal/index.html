@@ -511,6 +511,17 @@ var editoria11yOptions = function(options) {
 --></code></pre>
         <section id="custom-tests">
           <h2>Write your own tests</h2>
+          <p><strong>If you are using the CSA submodule</strong>, start with the test builder in the Custom Tests tab. It can handle simple tests based on CSS selectors and/or words and phrases.</p>
+          <ul>
+            <li>Click "Add a custom test"</li>
+            <li>Give the test a title, tip content and ID.</li>
+            <li>Select what elements you want checked. The default is "Headings, Paragraphs, Blockquotes and Lists."</li>
+            <li>If you want to filter or select elements by CSS, fill out the "Select by Attributes" field. This accepts anything from simple selectors (<code>.example</code>) to quite complex selectors (<code>:is([href*="/dev."], [href*="/prod."]):not(.login)</code>).</li>
+            <li>If you want to filter or select by text, add words and phrases to "Select by text" and "Exclude elements that match this text."</li>
+            <li>Note the custom tests ignore case by default. Activate "case sensitive" as needed.</li>
+            <li>When you are done, and have tested some pages to make sure the custom tests works, use the CSA crawler to recheck each page for your new test.</li>
+          </ul>
+          <p>If you are <strong>not using the CSA submodule or want to write a more complex test</strong>, you will need to add it using JavaScript. You can always ask us for help with this.</p>
           <p>First, in the module config, add 1 to the "Custom tests" options so it knows to
             watch for the tests.</p>
           <p>Then create a Drupal JS library with your tests in your theme or module, using the <a href="/install/#custom-tests">library guide to writing custom tests</a>.</p>
