@@ -459,7 +459,7 @@ var editoria11yOptions = function(options) {
           <p data-i18n-id="s-b4ea">Here's a working example from Princeton, of a custom test to alert on Safe Links.
             Note that it accesses
             the Editoria11y class through <code>Drupal.Ed11y.</code></p>
-          <pre class="language-javascript"><code><!--const psEd11yCustomTests = function() {
+          <pre class="language-javascript"><code><!--const exampleCustomPolicy = function() {
 
   // 1.
   // Get elements to test, via Drupal.Ed11y.getElements.
@@ -514,7 +514,15 @@ var editoria11yOptions = function(options) {
   // Tell Editoria11y you are done adding custom results.
   const allDone = new CustomEvent('ed11yResume');
   document.dispatchEvent(allDone);
-};--></code></pre>
+};
+
+// 5.
+// Add the event listener to call your custom test suite.
+document.addEventListener('ed11yRunCustomTests', function() {
+  exampleCustomPolicy();
+});
+
+--></code></pre>
 
         </section>
         <section id="help">
